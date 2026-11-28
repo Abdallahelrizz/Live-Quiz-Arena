@@ -1,7 +1,7 @@
 /* Fat-Rat: styles shared by the host page and the player page.
 
-   Colours, sizes, borders, shadows and animations are copied from the Claude
-   Design files in docs/gui-design/. Only system fonts are used and nothing is
+   Colours, sizes, borders, shadows and animations are copied from the design
+   files in docs/gui-design/. Only system fonts are used and nothing is
    loaded from the internet, so the interface works on a network without it. */
 
 :root {
