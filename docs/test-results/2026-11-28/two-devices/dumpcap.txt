@@ -1,0 +1,4 @@
+Capturing on 'Wi-Fi: en0'
+File: docs/test-results/2026-11-28/wireshark/two-devices.pcapng
+Packets captured: 477
+Packets received/dropped on interface 'Wi-Fi: en0': 477/0 (pcap:0/dumpcap:0/flushed:0/ps_ifdrop:0) (100.0%)

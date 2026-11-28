@@ -1,0 +1,2 @@
+split message -> INVALID_PIN
+two messages in one segment -> INVALID_PIN INVALID_PIN

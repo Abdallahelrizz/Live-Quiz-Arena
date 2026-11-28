@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fat-Rat · Host · Results</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#FFF6E0}
+@keyframes fr-in{0%{transform:translateX(30px);opacity:0}100%{transform:translateX(0);opacity:1}}
+@keyframes fr-nom{0%,100%{transform:scale(1)}30%{transform:scale(1.12,0.92)}60%{transform:scale(0.96,1.06)}}
+@keyframes fr-pop{0%{transform:scale(.9);opacity:0}100%{transform:scale(1);opacity:1}}
+.fr-row{animation:fr-in .4s ease-out both}
+.fr-nom{animation:fr-nom .7s ease-in-out 3;transform-origin:50% 90%}
+.fr-pop{animation:fr-pop .4s ease-out both}
+.fr-btn{transition:transform .08s, box-shadow .08s}
+.fr-btn:active{transform:translateY(5px);box-shadow:0 1px 0 #24160A}
+</style>
+</helmet>
+<div style="height: 100vh; min-height: 640px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #FFF6E0; color: #24160A; font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow: hidden">
+
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(12px, 1.2vw, 22px) clamp(20px, 2.5vw, 48px); flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <dc-import name="Rat" fat="{{0.55}}" size="{{72}}" hint-size="72px,55px"></dc-import>
+      <div style="font-size: clamp(28px, 2.3vw, 44px); font-weight: 900; letter-spacing: -0.02em; line-height: 1">FAT<span style="color: #E8890C">·</span>RAT</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+      <div style="background: #24160A; color: #FFF6E0; border-radius: 999px; padding: 10px 22px; font-size: clamp(20px, 1.5vw, 30px); font-weight: 900">{{qLabel}}</div>
+      <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 4px solid #24160A; border-radius: 999px; padding: 8px 20px; font-size: clamp(18px, 1.3vw, 26px); font-weight: 900">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#24160A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{reasonIcon}}"></path></svg>{{reasonText}}
+      </div>
+    </div>
+  </header>
+
+  <main style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(18px, 2vw, 40px); padding: 0 clamp(20px, 2.5vw, 48px) clamp(12px, 1.2vw, 24px); min-height: 0">
+
+    <!-- Answer reveal -->
+    <section style="display: flex; flex-direction: column; gap: clamp(12px, 1.2vw, 22px); min-height: 0">
+      <h1 style="margin: 0; font-size: clamp(28px, 2.3vw, 46px); line-height: 1.1; font-weight: 900; text-wrap: balance">Which protocol turns fatrat.lau.edu into an IP address?</h1>
+      <div class="fr-pop" style="position: relative; display: flex; align-items: center; gap: clamp(16px, 1.6vw, 32px); background: #FFF1D0; border: 7px solid #24160A; border-radius: 34px; box-shadow: 12px 12px 0 #1F7A3A; padding: clamp(16px, 1.6vw, 30px) clamp(20px, 2vw, 36px)">
+        <span style="display: flex; background: #FFFFFF; border: 4px solid #24160A; border-radius: 24px; padding: 8px">
+          <dc-import name="Cheese" n="{{2}}" size="{{130}}" hint-size="130px,130px"></dc-import>
+        </span>
+        <div style="min-width: 0">
+          <div style="display: inline-flex; align-items: center; gap: 8px; background: #1F7A3A; color: #FFFFFF; border-radius: 999px; padding: 6px 16px; font-size: clamp(16px, 1.1vw, 22px); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Correct answer
+          </div>
+          <div style="font-size: clamp(56px, 5vw, 104px); font-weight: 900; line-height: 1; margin-top: 8px">DNS</div>
+          <div style="font-size: clamp(16px, 1.1vw, 22px); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px">2 · Brie</div>
+        </div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <sc-for list="{{wrong}}" as="w" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 12px; background: #EFE6D2; border: 4px solid #8C7B66; border-radius: 20px; padding: 10px 14px; color: #4A3520">
+            <span style="display: flex; opacity: 0.55"><dc-import name="Cheese" n="{{w.n}}" size="{{52}}" hint-size="52px,52px"></dc-import></span>
+            <div style="min-width: 0">
+              <div style="font-size: clamp(22px, 1.6vw, 32px); font-weight: 900; line-height: 1; text-decoration: line-through; text-decoration-thickness: 3px">{{w.text}}</div>
+              <div style="font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase">{{w.n}} · {{w.cheese}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+      <div style="margin-top: auto; display: flex; align-items: center; gap: 18px; background: #24160A; color: #FFF6E0; border-radius: 26px; padding: clamp(12px, 1.2vw, 22px) clamp(16px, 1.6vw, 28px)">
+        <div style="flex: 0 0 auto; width: clamp(90px, 7vw, 130px)"><dc-import name="Rat" fat="{{0.7}}" size="{{130}}" hint-size="130px,100px"></dc-import></div>
+        <div>
+          <div style="font-size: clamp(22px, 1.7vw, 34px); font-weight: 900; line-height: 1.1">Cheese time! Every rat that got it right just ate.</div>
+          <div style="font-size: clamp(15px, 1vw, 20px); font-weight: 700; color: #D9C9A8; margin-top: 4px">Faster answers earn more: 500 to 1000 points. Wrong or missing: 0.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section style="display: flex; flex-direction: column; background: #FFFFFF; border: 6px solid #24160A; border-radius: 32px; box-shadow: 10px 10px 0 #24160A; padding: clamp(14px, 1.3vw, 26px) clamp(16px, 1.6vw, 30px); min-height: 0">
+      <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px">
+        <h2 style="margin: 0; font-size: clamp(26px, 2vw, 40px); font-weight: 900">Leaderboard</h2>
+        <div style="font-size: clamp(14px, 0.95vw, 18px); font-weight: 800; color: #4A3520; letter-spacing: 0.06em; text-transform: uppercase">Top 10 of 31</div>
+      </div>
+      <ol style="list-style: none; margin: 0; padding: 0; flex: 1 1 auto; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 6px; min-height: 0">
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+          <li class="fr-row" style="display: grid; grid-template-columns: clamp(44px, 3vw, 60px) clamp(64px, 4.6vw, 90px) minmax(0, 1fr) auto auto; align-items: center; gap: clamp(8px, 0.9vw, 16px); background: {{r.bg}}; border-radius: 18px; padding: 0 clamp(8px, 0.8vw, 14px); min-height: 0; animation-delay: {{r.delay}}; opacity: {{r.dim}}">
+            <div style="width: clamp(40px, 2.7vw, 54px); height: clamp(40px, 2.7vw, 54px); border-radius: 50%; background: {{r.badge}}; color: {{r.badgeInk}}; border: 3px solid #24160A; display: flex; align-items: center; justify-content: center; font-size: clamp(20px, 1.5vw, 28px); font-weight: 900">{{r.rank}}</div>
+            <div class="{{r.nom}}" style="display: flex; justify-content: center"><dc-import name="Rat" fat="{{r.fat}}" size="{{r.ratSize}}" crown="{{r.crown}}" hint-size="80px,61px"></dc-import></div>
+            <div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+              <span style="font-size: clamp(22px, 1.6vw, 32px); font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+              <sc-if value="{{r.hasTag}}" hint-placeholder-val="{{false}}">
+                <span style="flex: 0 0 auto; border: 2px solid #4A3520; color: #4A3520; border-radius: 999px; padding: 2px 10px; font-size: 14px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase">{{r.tag}}</span>
+              </sc-if>
+            </div>
+            <div style="font-size: clamp(16px, 1.1vw, 22px); font-weight: 900; background: {{r.gainBg}}; color: {{r.gainInk}}; border-radius: 999px; padding: 4px 12px; font-variant-numeric: tabular-nums">{{r.gain}}</div>
+            <div style="font-size: clamp(24px, 1.8vw, 36px); font-weight: 900; font-variant-numeric: tabular-nums; min-width: 4.2ch; text-align: right">{{r.score}}</div>
+          </li>
+        </sc-for>
+      </ol>
+    </section>
+  </main>
+
+  <footer style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px clamp(20px, 2.5vw, 48px); background: #24160A; color: #FFF6E0">
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <button type="button" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 3px solid #FFF6E0; background: #24160A; color: #FFF6E0; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer">Players · 31</button>
+      <button type="button" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 3px solid #FF8A8A; background: #24160A; color: #FF9E9E; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer">End room</button>
+    </div>
+    <sc-if value="{{notLast}}" hint-placeholder-val="{{true}}">
+      <a href="Main.dc.html" class="fr-btn" style="min-height: 64px; padding: 0 36px; border-radius: 18px; border: 4px solid #24160A; background: #FFD23F; color: #24160A; font-size: 28px; font-weight: 900; text-decoration: none; display: flex; align-items: center; gap: 12px; box-shadow: 0 6px 0 #FFF6E0">Next question
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </sc-if>
+    <sc-if value="{{isLast}}" hint-placeholder-val="{{false}}">
+      <button type="button" class="fr-btn" style="min-height: 64px; padding: 0 36px; border-radius: 18px; border: 4px solid #24160A; background: #FFD23F; color: #24160A; font: inherit; font-size: 28px; font-weight: 900; cursor: pointer; display: flex; align-items: center; gap: 12px; box-shadow: 0 6px 0 #FFF6E0">Show final ranking
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"></path></svg></button>
+    </sc-if>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"reason":{"editor":"enum","default":"time","options":["everyone","time","host"]},"lastQuestion":{"editor":"boolean","default":false},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const reason = this.props.reason ?? 'time';
+    const last = !!this.props.lastQuestion;
+    const R = {
+      everyone: { t: 'Everyone answered', i: 'M17 20c0-3-2.2-5-5-5s-5 2-5 5M12 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7M20 9l-3 3-1.5-1.5' },
+      time: { t: 'Time is up', i: 'M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16M12 9v4l2.5 2M9 2h6' },
+      host: { t: 'Closed by the host', i: 'M6 6l12 12M18 6L6 18' }
+    }[reason] || { t: '', i: '' };
+    const data = [
+      ['Maya K.', 4620, 950], ['Abdallah', 4410, 880], ['Rami H.', 4410, 910], ['Lea S.', 3980, 0],
+      ['Jad N.', 3720, 820], ['Nour B.', 3560, 760], ['Karim F.', 3100, 0, 'left'], ['Sara M.', 2940, 700],
+      ['Hadi T.', 2880, 540], ['Yara E.', 2615, 0, 'removed']
+    ];
+    let rank = 0, prev = null;
+    const max = data[0][1];
+    const rows = data.map((d, i) => {
+      if (d[1] !== prev) { rank += 1; prev = d[1]; }
+      const top = rank <= 3;
+      return {
+        name: d[0], score: d[1].toLocaleString('en-US'), rank,
+        gain: d[2] > 0 ? '+' + d[2] : '+0',
+        gainBg: d[2] > 0 ? '#1F7A3A' : '#EFE6D2', gainInk: d[2] > 0 ? '#FFFFFF' : '#4A3520',
+        fat: Math.round((0.1 + 0.9 * d[1] / max) * 100) / 100,
+        ratSize: 80, crown: rank === 1,
+        nom: d[2] > 0 ? 'fr-nom' : '',
+        tag: d[3] || '', hasTag: !!d[3],
+        dim: d[3] ? 0.6 : 1,
+        bg: top ? '#FFF1C2' : (i % 2 ? '#FFFFFF' : '#FBF6EA'),
+        badge: rank === 1 ? '#FFD23F' : (rank === 2 ? '#E2E2E2' : (rank === 3 ? '#E8A867' : '#FFFFFF')),
+        badgeInk: '#24160A',
+        delay: (i * 70) + 'ms'
+      };
+    });
+    const wrong = [
+      { n: 1, cheese: 'Cheddar', text: 'ARP' }, { n: 3, cheese: 'Gouda', text: 'DHCP' }, { n: 4, cheese: 'Swiss', text: 'ICMP' }
+    ];
+    return {
+      reasonText: R.t, reasonIcon: R.i,
+      qLabel: last ? 'Question 10 of 10 · Results' : 'Question 3 of 10 · Results',
+      rows, wrong, notLast: !last, isLast: last
+    };
+  }
+}
+</script>
+</body>
+</html>

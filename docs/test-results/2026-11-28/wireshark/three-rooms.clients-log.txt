@@ -1,0 +1,9 @@
+wrong PIN -> INVALID_PIN
+garbage frame -> server closed the connection: True
+Running 3 room(s) with 5 players each on 127.0.0.1
+  room 2: PIN 608933
+  room 1: PIN 849422
+  room 3: PIN 246908
+  room 1 (PIN 849422): finished; winner r1-p5 with 1868; 15 answers, 49 UDP snapshots
+  room 2 (PIN 608933): finished; winner r2-p1 with 1578; 15 answers, 51 UDP snapshots
+  room 3 (PIN 246908): finished; winner r3-p3 with 958; 15 answers, 50 UDP snapshots

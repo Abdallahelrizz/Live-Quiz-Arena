@@ -1,0 +1,40 @@
+# python3 tests/gui_check.py   (2026-11-28 15:56 EET, Python 3.9.6, pywebview 6.2.1, macOS 27.2.1, one Mac, 127.0.0.1)
+PASS  host page shows the connect screen
+PASS  a non-IPv4 address is refused next to the field
+PASS  host reaches the lobby
+PASS  lobby shows the PIN
+PASS  library lists the quiz files
+PASS  quiz loaded into the room
+PASS  player page shows the join screen
+PASS  wrong PIN is explained next to the PIN field
+PASS  player reaches the lobby
+PASS  host sees the player join
+PASS  player shows the reconnect banner or toast
+PASS  player is back in the lobby with its place
+PASS  start becomes possible with 5 players
+PASS  host projector shows question 1 text
+PASS  player sees the cheese buttons
+PASS  player never sees the question text
+PASS  player sees 'Answer locked in'
+PASS  countdown is shown on the projector
+PASS  host shows results with the leaderboard
+PASS  player sees its own result
+PASS  question 2 opens
+PASS  editor opens and pauses the question
+PASS  players are told the host is editing
+PASS  edited text is on the projector
+PASS  question stays paused after saving
+PASS  players can answer the new version
+PASS  players panel lists everyone
+PASS  results after question 2
+PASS  question 3 (8 choices) opens
+PASS  projector does not redraw in a loop while the clock runs
+PASS  player can pick the 8th cheese
+PASS  the answered count on the projector came from LIVE_STATUS
+PASS  results after question 3
+PASS  host shows the final podium
+PASS  player shows its final rank
+PASS  the GUI process listens on no TCP port (no HTTP server)
+PASS  player returns to the join screen
+PASS  host can open a new room
+38/38 checks passed

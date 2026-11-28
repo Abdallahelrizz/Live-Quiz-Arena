@@ -108,6 +108,7 @@ Rules that prevent deadlock and stalls:
 | Host acts on an old screen | `STALE_STATE` and a fresh STATE | `_host_command` (`expected_control_rev`) |
 | A bug inside a handler | Caught; only that connection closes | `handle_connection` |
 | Client vanishes silently (Wi-Fi off) | No PONG within 15 s of a PING: the connection is closed and handled as a normal drop | `main.py: heartbeat_loop`, `connection.py: heartbeat` |
+| Server goes silent (its Wi-Fi drops) | The client hears nothing for 20 s (the server would have sent a PING after 5): it treats the connection as lost and reconnects | `client/core.py: STALL_SECONDS`, `_read_loop` |
 | Client floods the server | More than a burst of 20, then 10 per second: `RATE_LIMITED`, nothing runs | `connection.py: allow_request` |
 
 ## 10. Editing questions
@@ -127,6 +128,6 @@ A test that passes even when the code is wrong proves nothing. So for the import
 
 The test slows down room creation by 2 ms on purpose. Without that, the gap between "this host has no room yet" and "room saved" is so short that Python almost never switches threads inside it, and the missing lock would go unnoticed.
 
-## 12. What is not built yet
+## 12. The graphical interface, and what is not done
 
-The graphical interface. Not done: the run with a client on a second device, and the Wireshark captures. See `docs/status-and-next-steps.md`.
+The graphical interface is built (2026-11-28) on the same `ClientSession`; read [02-the-gui.md](02-the-gui.md) next. Not done: the run with a client on a second device, the Wireshark captures, and running the interface on Windows. See `docs/status-and-next-steps.md`.

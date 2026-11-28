@@ -1,0 +1,90 @@
+Fat-Rat game server
+  Server IPv4 address : 127.0.0.1
+  TCP port 43000 on all interfaces, UDP port 43001 on 127.0.0.1
+  Wireshark filter    : tcp.port == 43000 || udp.port == 43001
+  TEST MODE: UDP datagrams are deliberately dropped, duplicated and reordered.
+  Press Ctrl+C to stop.
+
+15:51:03 127.0.0.1:59050 connected
+15:51:03 127.0.0.1:59050 CREATE_ROOM -> 'host-1' created room 130231
+15:51:03 127.0.0.1:59050 PUT_QUIZ -> room 130231 host 'host-1': quiz loaded (6 questions)
+15:51:03 127.0.0.1:59050 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+15:51:03 127.0.0.1:59052 connected
+15:51:03 127.0.0.1:59051 connected
+15:51:03 127.0.0.1:59053 connected
+15:51:03 127.0.0.1:59051 JOIN_ROOM -> room 130231: 'r1-p2' joined (1/50)
+15:51:03 127.0.0.1 UDP_HELLO from port 61334 verified -> UDP_BOUND over TCP
+15:51:03 127.0.0.1:59054 connected
+15:51:03 127.0.0.1:59055 connected
+15:51:03 127.0.0.1:59053 JOIN_ROOM -> room 130231: 'r1-p3' joined (2/50)
+15:51:03 127.0.0.1:59052 JOIN_ROOM -> room 130231: 'r1-p1' joined (3/50)
+15:51:03 127.0.0.1:59051 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+15:51:03 127.0.0.1:59054 JOIN_ROOM -> room 130231: 'r1-p4' joined (4/50)
+15:51:03 127.0.0.1:59055 JOIN_ROOM -> room 130231: 'r1-p5' joined (5/50)
+15:51:03 127.0.0.1:59053 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+15:51:03 127.0.0.1:59052 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+15:51:03 127.0.0.1 UDP_HELLO from port 57060 verified -> UDP_BOUND over TCP
+15:51:03 127.0.0.1:59054 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+15:51:03 127.0.0.1 UDP_HELLO from port 62765 verified -> UDP_BOUND over TCP
+15:51:03 127.0.0.1:59055 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+15:51:03 127.0.0.1 UDP_HELLO from port 49519 verified -> UDP_BOUND over TCP
+15:51:03 127.0.0.1:59050 START_QUIZ -> room 130231 host 'host-1': question 1 OPEN for 5 players
+15:51:04 127.0.0.1 UDP_HELLO from port 60061 verified -> UDP_BOUND over TCP
+15:51:04 127.0.0.1 UDP_HELLO from port 61155 verified -> UDP_BOUND over TCP
+15:51:04 127.0.0.1:59053 SUBMIT_ANSWER -> room 130231 player 'r1-p3': accepted (19637 ms left)
+15:51:06 127.0.0.1:59051 SUBMIT_ANSWER -> room 130231 player 'r1-p2': accepted (17901 ms left)
+15:51:06 127.0.0.1:59052 SUBMIT_ANSWER -> room 130231 player 'r1-p1': accepted (17315 ms left)
+15:51:07 127.0.0.1:59055 SUBMIT_ANSWER -> room 130231 player 'r1-p5': accepted (16540 ms left)
+15:51:07 room 130231 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+15:51:07 127.0.0.1:59054 SUBMIT_ANSWER -> room 130231 player 'r1-p4': accepted (16109 ms left)
+15:51:10 127.0.0.1:59050 NEXT_QUESTION -> room 130231 host 'host-1': question 2 OPEN
+15:51:11 127.0.0.1:59054 SUBMIT_ANSWER -> room 130231 player 'r1-p4': accepted (18633 ms left)
+15:51:11 127.0.0.1:59055 SUBMIT_ANSWER -> room 130231 player 'r1-p5': accepted (18450 ms left)
+15:51:12 127.0.0.1:59051 SUBMIT_ANSWER -> room 130231 player 'r1-p2': accepted (17613 ms left)
+15:51:13 127.0.0.1:59053 SUBMIT_ANSWER -> room 130231 player 'r1-p3': accepted (16717 ms left)
+15:51:13 room 130231 question 2 closed (ALL_ANSWERED), 5 answers -> RESULTS
+15:51:13 127.0.0.1:59052 SUBMIT_ANSWER -> room 130231 player 'r1-p1': accepted (16320 ms left)
+15:51:15 127.0.0.1:59050 NEXT_QUESTION -> room 130231 host 'host-1': question 3 OPEN
+15:51:16 127.0.0.1:59055 SUBMIT_ANSWER -> room 130231 player 'r1-p5': accepted (14406 ms left)
+15:51:16 127.0.0.1:59051 SUBMIT_ANSWER -> room 130231 player 'r1-p2': accepted (14279 ms left)
+15:51:18 127.0.0.1:59053 SUBMIT_ANSWER -> room 130231 player 'r1-p3': accepted (12684 ms left)
+15:51:18 127.0.0.1:59054 SUBMIT_ANSWER -> room 130231 player 'r1-p4': accepted (11947 ms left)
+15:51:18 room 130231 question 3 closed (ALL_ANSWERED), 5 answers -> RESULTS
+15:51:18 127.0.0.1:59052 SUBMIT_ANSWER -> room 130231 player 'r1-p1': accepted (11939 ms left)
+15:51:21 127.0.0.1:59050 NEXT_QUESTION -> room 130231 host 'host-1': question 4 OPEN
+15:51:21 127.0.0.1:59054 SUBMIT_ANSWER -> room 130231 player 'r1-p4': accepted (9518 ms left)
+15:51:21 127.0.0.1:59055 SUBMIT_ANSWER -> room 130231 player 'r1-p5': accepted (9326 ms left)
+15:51:21 127.0.0.1:59051 SUBMIT_ANSWER -> room 130231 player 'r1-p2': accepted (9271 ms left)
+15:51:24 127.0.0.1:59053 SUBMIT_ANSWER -> room 130231 player 'r1-p3': accepted (6476 ms left)
+15:51:24 room 130231 question 4 closed (ALL_ANSWERED), 5 answers -> RESULTS
+15:51:24 127.0.0.1:59052 SUBMIT_ANSWER -> room 130231 player 'r1-p1': accepted (6345 ms left)
+15:51:26 127.0.0.1:59050 NEXT_QUESTION -> room 130231 host 'host-1': question 5 OPEN
+15:51:28 127.0.0.1:59053 SUBMIT_ANSWER -> room 130231 player 'r1-p3': accepted (13445 ms left)
+15:51:28 127.0.0.1:59054 SUBMIT_ANSWER -> room 130231 player 'r1-p4': accepted (13240 ms left)
+15:51:29 127.0.0.1:59052 SUBMIT_ANSWER -> room 130231 player 'r1-p1': accepted (12756 ms left)
+15:51:29 127.0.0.1:59051 SUBMIT_ANSWER -> room 130231 player 'r1-p2': accepted (12214 ms left)
+15:51:30 room 130231 question 5 closed (ALL_ANSWERED), 5 answers -> RESULTS
+15:51:30 127.0.0.1:59055 SUBMIT_ANSWER -> room 130231 player 'r1-p5': accepted (11248 ms left)
+15:51:32 127.0.0.1:59050 NEXT_QUESTION -> room 130231 host 'host-1': question 6 OPEN
+15:51:33 127.0.0.1:59052 SUBMIT_ANSWER -> room 130231 player 'r1-p1': accepted (18918 ms left)
+15:51:34 127.0.0.1:59054 SUBMIT_ANSWER -> room 130231 player 'r1-p4': accepted (18539 ms left)
+15:51:35 127.0.0.1:59053 SUBMIT_ANSWER -> room 130231 player 'r1-p3': accepted (16994 ms left)
+15:51:35 127.0.0.1:59055 GET_STATE -> room 130231 player 'r1-p5': RESULT + STATE
+15:51:35 127.0.0.1:59054 GET_STATE -> room 130231 player 'r1-p4': RESULT + STATE
+15:51:36 127.0.0.1:59055 SUBMIT_ANSWER -> room 130231 player 'r1-p5': accepted (16514 ms left)
+15:51:36 room 130231 question 6 closed (ALL_ANSWERED), 5 answers -> RESULTS
+15:51:36 127.0.0.1:59051 SUBMIT_ANSWER -> room 130231 player 'r1-p2': accepted (16077 ms left)
+15:51:38 room 130231 finished; its host may create a new room
+15:51:38 127.0.0.1:59050 NEXT_QUESTION -> room 130231 host 'host-1': FINISHED (COMPLETED)
+15:51:39 127.0.0.1:59052 disconnected
+15:51:39 127.0.0.1:59051 disconnected
+15:51:39 127.0.0.1:59050 disconnected
+15:51:39 127.0.0.1:59053 disconnected
+15:51:39 127.0.0.1:59055 disconnected
+15:51:39 127.0.0.1:59054 disconnected
+15:51:39 room 130231 player 'r1-p1' disconnected (identity kept)
+15:51:39 room 130231 player 'r1-p2' disconnected (identity kept)
+15:51:39 room 130231 host 'host-1' disconnected (identity kept)
+15:51:39 room 130231 player 'r1-p3' disconnected (identity kept)
+15:51:39 room 130231 player 'r1-p5' disconnected (identity kept)
+15:51:39 room 130231 player 'r1-p4' disconnected (identity kept)

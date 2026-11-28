@@ -53,6 +53,7 @@ REQUEST_TIMEOUT = 8.0            # seconds to wait for a RESULT or ERROR
 UDP_QUIET_SECONDS = 3.0          # without a snapshot for this long, the countdown is "stale"
 UDP_REFRESH_SECONDS = 5.0        # at most one GET_STATE per this long while UDP is quiet
 RECONNECT_DELAYS = (1, 2, 4, 8, 15)   # seconds; the last value repeats
+STALL_SECONDS = 20.0             # no complete TCP frame for this long: the connection is dead (report 2.4)
 
 
 class RequestFailed(Exception):
@@ -95,6 +96,7 @@ class ClientSession:
         self._udp_sock: Optional[socket.socket] = None
         self._filter: Optional[udp.LiveStatusFilter] = None
         self._last_snapshot = 0.0
+        self._live_attempt = None              # the question attempt the UDP silence clock is measuring
         self._last_refresh = 0.0
         self.udp_bound = False
         self.udp_dropped = {}                  # reason -> count, for tests and the demo
@@ -106,7 +108,11 @@ class ClientSession:
     def connect(self) -> None:
         """Open the TCP connection and start the reader thread. Raises OSError if unreachable."""
         sock = socket.create_connection((self.server_ip, self.tcp_port), timeout=5)
-        sock.settimeout(None)                                   # the reader blocks until data arrives
+        # The server sends at least a PING after 5 quiet seconds, so 20 s with
+        # no frame at all means the link is dead even though TCP has not said
+        # so (Wi-Fi gone, cable pulled). The reader's recv then times out and
+        # the connection is handled as lost: reconnect and resume.
+        sock.settimeout(STALL_SECONDS)
         sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
         with self._lock:
             self._sock = sock
@@ -126,6 +132,11 @@ class ClientSession:
                     pass
         self._fail_pending()
         self.on_event("connection", "closed")
+
+    @property
+    def connected(self) -> bool:
+        """True while the TCP connection is open (attached to a room or not)."""
+        return self._sock is not None
 
     def new_connection(self) -> None:
         """Leave the current room's connection and open a fresh, unattached one.
@@ -307,6 +318,13 @@ class ClientSession:
             elif data["phase"] not in ("OPEN", "PAUSED"):
                 self.live = None
         q = data["current_question"]
+        if q is not None and data["phase"] in ("OPEN", "PAUSED") and q["attempt_id"] != self._live_attempt:
+            # A new question: the server sends no LIVE_STATUS between questions,
+            # so UDP "silence" is measured from now, not from the last question.
+            # (Found in a Wireshark capture: without this every client sent an
+            # unneeded GET_STATE at the start of most questions.)
+            self._live_attempt = q["attempt_id"]
+            self._last_snapshot = time.monotonic()
         if self._filter is not None and self.identity is not None:
             if data["phase"] in ("OPEN", "PAUSED") and q is not None:
                 self._filter.set_context(room_id=m["room_id"], session_id=self.identity["session_id"],

@@ -1,0 +1,55 @@
+/* Player page (one per laptop). The header, answer pad, "answer locked in" and
+   "time's up" styles are copied from docs/gui-design/Player-AnswerPad.dc.html;
+   the join, lobby, result, paused and final screens are new in the same style. */
+
+@keyframes fr-dot-s { 0%, 80%, 100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-8px); opacity: 1; } }
+.pscreen .fr-d { animation-name: fr-dot-s; }
+
+.pscreen { position: relative; height: 100vh; min-height: 640px; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; }
+.phead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 16px 28px; }
+.pq { justify-self: start; background: var(--ink); color: var(--cream); border-radius: 999px; padding: 10px 20px; font-size: 20px; font-weight: 900; }
+.pclock { display: flex; align-items: center; gap: 10px; border: 5px solid var(--ink); border-radius: 999px; padding: 6px 22px 6px 10px;
+  box-shadow: 0 5px 0 var(--ink); }
+.pclock-num { font-size: 40px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; min-width: 2.2ch; }
+.pme { justify-self: end; display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 4px solid var(--ink);
+  border-radius: 999px; padding: 4px 18px 4px 6px; max-width: 100%; }
+.pme-name { font-size: 18px; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 16ch; }
+.pme-score { font-size: 15px; font-weight: 700; color: var(--brown); }
+.pmain { display: flex; flex-direction: column; gap: 14px; padding: 4px 28px 28px; min-height: 0; }
+.hint { margin: 0; text-align: center; font-size: 20px; font-weight: 800; color: var(--brown); }
+
+.pad { flex: 1 1 auto; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 20px; min-height: 0; }
+.cbtn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--ink);
+  border: 6px solid var(--ink); border-radius: 30px; box-shadow: 0 10px 0 var(--ink); padding: 12px; min-height: 0; }
+.fr-cb { transition: transform .08s, box-shadow .08s; }
+.fr-cb:hover:not(:disabled) { transform: translateY(-2px); }
+.fr-cb:active:not(:disabled) { transform: translateY(8px); box-shadow: 0 2px 0 var(--ink); }
+.cbtn-icon { display: flex; background: var(--paper); border: 4px solid var(--ink); border-radius: 24px; padding: 6px; }
+.cbtn-label { font-weight: 900; letter-spacing: 0.02em; }
+
+.center { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+.picked { position: relative; border: 6px solid var(--ink); border-radius: 40px; box-shadow: 12px 12px 0 var(--ink); padding: 28px 40px;
+  display: flex; align-items: center; gap: 24px; }
+.picked-icon { display: flex; background: var(--paper); border: 4px solid var(--ink); border-radius: 26px; padding: 8px; }
+.picked-kicker { font-size: 20px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; }
+.picked-name { font-size: 56px; font-weight: 900; line-height: 1; }
+.lock-badge { position: absolute; top: -22px; right: -22px; width: 64px; height: 64px; border-radius: 50%; background: var(--ink);
+  display: flex; align-items: center; justify-content: center; }
+.big-title { margin: 12px 0 0; font-size: 64px; font-weight: 900; line-height: 1; }
+.big-title.tight { margin: 0; font-size: 60px; }
+.big-sub { font-size: 26px; font-weight: 800; color: var(--brown); }
+.small-note { font-size: 17px; font-weight: 700; color: var(--brown); }
+
+/* result after a question */
+.verdict { display: inline-flex; align-items: center; gap: 10px; border-radius: 999px; padding: 8px 22px; color: #FFFFFF;
+  font-size: 26px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; border: 4px solid var(--ink); }
+.gained { font-size: 112px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.total-line { font-size: 28px; font-weight: 900; }
+.answer-line { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; background: #FFFFFF;
+  border: 4px solid var(--ink); border-radius: 20px; padding: 8px 18px; font-size: 22px; font-weight: 900; }
+.answer-line .icon-box { padding: 4px; border-radius: 14px; }
+.lines { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+
+/* final */
+.final-rank { font-size: 120px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+.leave-link { background: none; border: none; color: var(--brown); font-size: 17px; font-weight: 800; text-decoration: underline; padding: 8px; }

@@ -46,6 +46,7 @@ def attach(session: ClientSession, profile: Profile, server: str, args) -> str:
 
 
 def main() -> None:
+    """Command line: connect, join or rejoin a room, then read answers and commands until the player leaves or quits."""
     parser = argparse.ArgumentParser(description="Fat-Rat player (terminal).")
     parser.add_argument("--server", required=True, help="server IPv4 address shown by the server")
     parser.add_argument("--port", type=int, default=TCP_PORT)

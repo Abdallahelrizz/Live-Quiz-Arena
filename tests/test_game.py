@@ -162,6 +162,17 @@ class RobustnessTests(GameTestCase):
         again.host_command("RESUME_QUIZ")
         self.assertTrue(wait_until(lambda: p.state["phase"] == "OPEN"))
 
+    def test_client_treats_a_silent_server_as_lost_and_reconnects(self):
+        self.server.ping_interval = 60                             # the server sends nothing while the room is idle
+        with mock.patch("fatrat.client.core.STALL_SECONDS", 0.5), \
+                mock.patch("fatrat.client.core.RECONNECT_DELAYS", (0.1,)):
+            host, players, quiz = self.room(players=1)
+            p = players[0]
+            actor, seen = p.identity["actor_id"], []
+            p.on_event = lambda kind, payload: seen.append(payload) if kind == "connection" else None
+            self.assertTrue(wait_until(lambda: "lost" in seen and "resumed" in seen, timeout=5))
+        self.assertEqual(p.identity["actor_id"], actor)            # the same player came back
+
     def test_bad_bytes_close_only_the_offending_connection(self):
         host, players, quiz = self.room()
         vandal = self.client(auto_reconnect=False)
@@ -203,13 +214,15 @@ class RobustnessTests(GameTestCase):
 
     def test_lost_duplicated_and_reordered_udp_never_moves_the_countdown_back(self):
         self.server.udp.impair = True                              # the server misbehaves on purpose
-        host, players, quiz = self.room(seconds=4)
+        # 6 s gives about 25 snapshots; the impairment cycle needs at least 15
+        # before a delayed datagram arrives after a newer one.
+        host, players, quiz = self.room(seconds=6)
         p = players[0]
         seen = []
         p.on_event = lambda kind, payload: seen.append(payload["remaining_ms"]) if kind == "live" else None
         self.assertTrue(p.enable_udp())
         host.host_command("START_QUIZ")
-        self.assertTrue(wait_until(lambda: p.state["phase"] == "RESULTS", timeout=7))
+        self.assertTrue(wait_until(lambda: p.state["phase"] == "RESULTS", timeout=9))
         self.assertGreater(len(seen), 5)
         self.assertEqual(seen, sorted(seen, reverse=True))         # accepted snapshots only ever count down
         from fatrat.protocol import udp
@@ -246,6 +259,18 @@ class RobustnessTests(GameTestCase):
             self.assertTrue(p.countdown_is_stale())                # the screen can mark the time as approximate
             self.assertTrue(wait_until(lambda: p.state["phase"] == "RESULTS", timeout=4))
         self.assertEqual(p.state["last_result"]["reason"], "TIMEOUT")   # the question closed by TCP anyway
+
+    def test_a_new_question_does_not_count_as_udp_silence(self):
+        host, players, quiz = self.room(seconds=20, questions=2)
+        p = players[0]
+        self.assertTrue(p.enable_udp())
+        host.host_command("START_QUIZ")
+        host.host_command("CLOSE_QUESTION")
+        p._last_snapshot = 0.0                                     # as if the results screen lasted a long time
+        self.assertTrue(p.countdown_is_stale())
+        host.host_command("NEXT_QUESTION")
+        self.assertTrue(wait_until(lambda: p.state["question_index"] == 1))
+        self.assertFalse(p.countdown_is_stale())                   # no "≈" and no GET_STATE at the start
 
     def test_lost_create_reply_is_recovered_without_a_second_room(self):
         folder = tempfile.TemporaryDirectory()

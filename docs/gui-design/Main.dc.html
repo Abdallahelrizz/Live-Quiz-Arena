@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fat-Rat · Host · Question open</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#FFF6E0}
+a{color:#24160A}a:hover{color:#5A3A12}
+@keyframes fr-bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes fr-pop{0%{transform:scale(.92);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fr-dot{0%,80%,100%{transform:translateY(0);opacity:.35}40%{transform:translateY(-10px);opacity:1}}
+@keyframes fr-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.fr-bob{animation:fr-bob 2.4s ease-in-out infinite}
+.fr-tile{animation:fr-pop .35s ease-out both}
+.fr-d{display:inline-block;animation:fr-dot 1.2s ease-in-out infinite}
+.fr-d2{animation-delay:.15s}.fr-d3{animation-delay:.3s}
+.fr-hurry{animation:fr-pulse .5s ease-in-out infinite}
+.fr-btn{transition:transform .08s, box-shadow .08s}
+.fr-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #24160A}
+</style>
+</helmet>
+<div style="position: relative; height: 100vh; min-height: 640px; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #FFF6E0; color: #24160A; font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; overflow: hidden">
+
+  <!-- Top bar -->
+  <header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(12px, 1.2vw, 22px) clamp(20px, 2.5vw, 48px); flex-wrap: wrap">
+    <div style="display: flex; align-items: center; gap: 14px">
+      <div class="fr-bob" style="width: clamp(56px, 4.2vw, 80px)"><dc-import name="Rat" fat="{{0.55}}" size="{{80}}" hint-size="80px,62px"></dc-import></div>
+      <div style="font-size: clamp(28px, 2.3vw, 44px); font-weight: 900; letter-spacing: -0.02em; line-height: 1">FAT<span style="color: #E8890C">·</span>RAT</div>
+    </div>
+    <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap">
+      <div style="background: #24160A; color: #FFF6E0; border-radius: 999px; padding: 10px 22px; font-size: clamp(20px, 1.5vw, 30px); font-weight: 900">Question 3 of 10</div>
+      <div style="background: #FFFFFF; border: 4px solid #24160A; border-radius: 999px; padding: 6px 18px; font-size: clamp(16px, 1.1vw, 22px); font-weight: 800">PIN <span style="letter-spacing: 0.08em">482 913</span></div>
+      <div style="display: flex; align-items: center; gap: 8px; font-size: clamp(14px, 0.95vw, 18px); font-weight: 700; color: #4A3520">
+        <span style="width: 12px; height: 12px; border-radius: 50%; background: #1F7A3A; border: 2px solid #24160A"></span>Connected · 10.0.0.12:5050
+      </div>
+    </div>
+  </header>
+
+  <!-- Stage -->
+  <main style="display: grid; grid-template-columns: minmax(0, 1fr) clamp(240px, 19vw, 360px); gap: clamp(16px, 1.8vw, 36px); padding: 0 clamp(20px, 2.5vw, 48px) clamp(12px, 1.2vw, 24px); min-height: 0">
+    <section style="display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(14px, 1.4vw, 28px); min-height: 0">
+      <div style="background: #FFFFFF; border: 6px solid #24160A; border-radius: 32px; box-shadow: 10px 10px 0 #24160A; padding: clamp(20px, 2vw, 40px) clamp(24px, 2.5vw, 52px)">
+        <h1 style="margin: 0; font-size: clamp(36px, 3.3vw, 68px); line-height: 1.08; font-weight: 900; letter-spacing: -0.015em; text-wrap: balance">Which protocol turns fatrat.lau.edu into an IP address?</h1>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat({{cols}}, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: clamp(12px, 1.2vw, 24px); min-height: 0">
+        <sc-for list="{{answers}}" as="a" hint-placeholder-count="4">
+          <div class="fr-tile" style="display: flex; align-items: center; gap: clamp(12px, 1.2vw, 24px); background: {{a.color}}; border: 6px solid #24160A; border-radius: 28px; box-shadow: 0 8px 0 #24160A; padding: clamp(10px, 1vw, 20px) clamp(14px, 1.4vw, 28px); min-height: 0; animation-delay: {{a.delay}}">
+            <div style="flex: 0 0 auto; background: #FFFDF6; border: 4px solid #24160A; border-radius: 22px; padding: 6px; display: flex">
+              <dc-import name="Cheese" n="{{a.n}}" size="{{iconSize}}" hint-size="96px,96px"></dc-import>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+              <div style="font-size: clamp(14px, 0.95vw, 19px); font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8">{{a.n}} · {{a.cheese}}</div>
+              <div style="font-size: {{answerFont}}; font-weight: 900; line-height: 1.05; overflow-wrap: anywhere">{{a.text}}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- Right rail: countdown + answered -->
+    <aside style="display: flex; flex-direction: column; gap: clamp(14px, 1.4vw, 28px); min-height: 0">
+      <div style="flex: 1 1 auto; background: #24160A; color: #FFF6E0; border-radius: 32px; padding: clamp(16px, 1.6vw, 32px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 0">
+        <sc-if value="{{counting}}" hint-placeholder-val="{{true}}">
+          <div class="{{hurryClass}}" style="position: relative; width: clamp(170px, 13vw, 260px); aspect-ratio: 1">
+            <svg viewBox="0 0 220 220" width="100%" height="100%" aria-hidden="true">
+              <circle cx="110" cy="110" r="96" fill="none" stroke="#4A3520" stroke-width="20"></circle>
+              <circle cx="110" cy="110" r="96" fill="none" stroke="{{ringColor}}" stroke-width="20" stroke-linecap="round" stroke-dasharray="603.19" stroke-dashoffset="{{ringOffset}}" transform="rotate(-90 110 110)"></circle>
+            </svg>
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center">
+              <div style="font-size: clamp(64px, 5.4vw, 108px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums">{{timeLabel}}</div>
+              <div style="font-size: clamp(16px, 1.1vw, 22px); font-weight: 800; opacity: 0.8">seconds</div>
+            </div>
+          </div>
+          <sc-if value="{{estimated}}" hint-placeholder-val="{{false}}">
+            <div style="font-size: clamp(14px, 0.95vw, 18px); font-weight: 700; color: #D9C9A8">Time is approximate</div>
+          </sc-if>
+        </sc-if>
+        <sc-if value="{{waiting}}" hint-placeholder-val="{{false}}">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+            <div style="font-size: clamp(16px, 1.1vw, 22px); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: #FFD23F">{{waitReason}}</div>
+            <div style="font-size: clamp(30px, 2.4vw, 46px); font-weight: 900; line-height: 1.05">Waiting for results</div>
+            <div style="font-size: 44px; font-weight: 900; color: #FFD23F; line-height: 1"><span class="fr-d">•</span><span class="fr-d fr-d2">•</span><span class="fr-d fr-d3">•</span></div>
+            <a href="Results.dc.html" style="color: #D9C9A8; font-size: 15px; font-weight: 700">Prototype: server sends results →</a>
+          </div>
+        </sc-if>
+      </div>
+      <div style="background: #FFD23F; border: 6px solid #24160A; border-radius: 32px; box-shadow: 8px 8px 0 #24160A; padding: clamp(14px, 1.4vw, 28px)">
+        <div style="font-size: clamp(16px, 1.05vw, 21px); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase">Answered</div>
+        <div style="font-size: clamp(44px, 3.6vw, 72px); font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums">{{answered}}<span style="opacity: 0.55"> / {{total}}</span></div>
+        <div style="margin-top: 12px; height: 22px; background: #FFF6E0; border: 4px solid #24160A; border-radius: 999px; overflow: hidden">
+          <div style="height: 100%; width: {{answeredPct}}; background: #24160A; transition: width .4s"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Host controls -->
+  <footer style="display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 12px clamp(20px, 2.5vw, 48px); background: #24160A; color: #FFF6E0">
+    <div style="font-size: 15px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #D9C9A8">Host controls</div>
+    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+      <button type="button" class="fr-btn" onClick="{{pause}}" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 3px solid #FFF6E0; background: #24160A; color: #FFF6E0; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M8 5v14M16 5v14"></path></svg>Pause</button>
+      <div style="position: relative">
+        <sc-if value="{{showHostError}}" hint-placeholder-val="{{false}}">
+          <div role="alert" style="position: absolute; bottom: calc(100% + 14px); left: 50%; transform: translateX(-50%); width: 300px; background: #FFE3E3; color: #24160A; border: 3px solid #24160A; border-radius: 14px; padding: 10px 14px; font-size: 15px; font-weight: 700; line-height: 1.3">{{hostErrorText}}</div>
+        </sc-if>
+        <a href="Results.dc.html" class="fr-btn" style="min-height: 48px; padding: 0 22px; border-radius: 14px; border: 3px solid #24160A; background: #FFD23F; color: #24160A; font-size: 18px; font-weight: 900; text-decoration: none; display: flex; align-items: center; gap: 8px; box-shadow: 0 4px 0 #FFF6E0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>Close question</a>
+      </div>
+      <button type="button" class="fr-btn" onClick="{{edit}}" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 3px solid #FFF6E0; background: #24160A; color: #FFF6E0; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Edit this question</button>
+      <button type="button" class="fr-btn" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 3px solid #FFF6E0; background: #24160A; color: #FFF6E0; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; display: flex; align-items: center; gap: 8px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.6c1.9.6 3.1 2.4 3.5 5.4"></path></svg>Players · 31 <span style="color: #D9C9A8; font-weight: 700">(2 offline)</span></button>
+      <div style="position: relative">
+        <sc-if value="{{confirmEnd}}" hint-placeholder-val="{{false}}">
+          <div style="position: absolute; bottom: calc(100% + 14px); right: 0; width: 380px; background: #FFF6E0; color: #24160A; border: 4px solid #24160A; border-radius: 18px; box-shadow: 6px 6px 0 #FF6B6B; padding: 18px">
+            <div style="font-size: 20px; font-weight: 900; line-height: 1.2">End the room for everyone?</div>
+            <div style="font-size: 16px; font-weight: 600; margin-top: 6px">The open question will not be scored.</div>
+            <div style="display: flex; gap: 10px; margin-top: 14px; justify-content: flex-end">
+              <button type="button" onClick="{{cancelEnd}}" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 3px solid #24160A; background: #FFFFFF; color: #24160A; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer">Keep playing</button>
+              <button type="button" style="min-height: 44px; padding: 0 16px; border-radius: 12px; border: 3px solid #24160A; background: #C62828; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer">End room</button>
+            </div>
+          </div>
+        </sc-if>
+        <button type="button" class="fr-btn" onClick="{{askEnd}}" style="min-height: 48px; padding: 0 20px; border-radius: 14px; border: 3px solid #FF8A8A; background: #24160A; color: #FF9E9E; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer">End room</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Paused overlay -->
+  <sc-if value="{{paused}}" hint-placeholder-val="{{false}}">
+    <div style="position: absolute; inset: 0; z-index: 20; background: rgba(36, 22, 10, 0.78); display: flex; align-items: center; justify-content: center; padding: 32px">
+      <div class="fr-tile" style="background: #FFF6E0; border: 6px solid #24160A; border-radius: 36px; box-shadow: 14px 14px 0 #FFD23F; padding: clamp(28px, 3vw, 56px) clamp(32px, 4vw, 72px); text-align: center; max-width: 960px; display: flex; flex-direction: column; align-items: center; gap: 14px">
+        <div style="width: 160px"><dc-import name="Rat" fat="{{0.55}}" size="{{160}}" hint-size="160px,123px"></dc-import></div>
+        <div style="font-size: clamp(16px, 1.1vw, 22px); font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; color: #8A5A10">Question 3 of 10 · {{answered}} / {{total}} answered</div>
+        <h2 style="margin: 0; font-size: clamp(48px, 4.4vw, 88px); font-weight: 900; line-height: 1">{{pauseTitle}}</h2>
+        <p style="margin: 0; font-size: clamp(20px, 1.5vw, 30px); font-weight: 700; max-width: 760px">{{pauseSub}}</p>
+        <sc-if value="{{isEditing}}" hint-placeholder-val="{{false}}">
+          <div style="background: #FFE3E3; border: 4px solid #24160A; border-radius: 18px; padding: 14px 20px; font-size: 20px; font-weight: 800; max-width: 760px; line-height: 1.3">Saving restarts this question with its full time. Answers given so far are discarded.</div>
+          <div style="display: flex; gap: 12px">
+            <button type="button" onClick="{{resume}}" style="min-height: 56px; padding: 0 28px; border-radius: 16px; border: 4px solid #24160A; background: #FFFFFF; color: #24160A; font: inherit; font-size: 22px; font-weight: 800; cursor: pointer">Cancel</button>
+            <button type="button" onClick="{{saveEdit}}" style="min-height: 56px; padding: 0 28px; border-radius: 16px; border: 4px solid #24160A; background: #FFD23F; color: #24160A; font: inherit; font-size: 22px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 0 #24160A">Save and restart</button>
+          </div>
+        </sc-if>
+        <sc-if value="{{showResume}}" hint-placeholder-val="{{true}}">
+          <button type="button" onClick="{{resume}}" style="min-height: 64px; padding: 0 40px; border-radius: 18px; border: 4px solid #24160A; background: #FFD23F; color: #24160A; font: inherit; font-size: 26px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 0 #24160A; display: flex; align-items: center; gap: 10px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="#24160A" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"></path></svg>Resume</button>
+        </sc-if>
+        <sc-if value="{{isDisconnected}}" hint-placeholder-val="{{false}}">
+          <div style="font-size: 20px; font-weight: 800; color: #4A3520">Reconnecting… attempt 2</div>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"choices":{"editor":"int","default":4,"min":2,"max":8,"section":"Question"},"seconds":{"editor":"int","default":20,"min":1,"max":300,"section":"Question"},"estimated":{"editor":"boolean","default":false,"section":"Question"},"pausedReason":{"editor":"enum","default":"none","options":["none","paused","editing","disconnected"],"section":"State"},"hostError":{"editor":"enum","default":"none","options":["none","changed","tooMany"],"section":"State"},"$preview":{"width":1920,"height":1080}}'>
+class Component extends DCLogic {
+  state = { rem: undefined, answered: 9, pause: undefined, confirmEnd: false };
+  componentDidMount() {
+    this.t = setInterval(() => {
+      if (this.isPaused()) return;
+      const rem = this.getRem();
+      if (rem > 0 && this.state.answered < 31) this.setState({ rem: rem - 1 });
+    }, 1000);
+    this.a = setInterval(() => {
+      if (this.isPaused() || this.getRem() <= 0) return;
+      if (Math.random() < 0.55 && this.state.answered < 31) this.setState({ answered: this.state.answered + 1 });
+    }, 650);
+  }
+  componentWillUnmount() { clearInterval(this.t); clearInterval(this.a); }
+  getRem() { return this.state.rem ?? (this.props.seconds ?? 20); }
+  pauseMode() { return this.state.pause !== undefined ? this.state.pause : (this.props.pausedReason ?? 'none'); }
+  isPaused() { return this.pauseMode() !== 'none'; }
+  renderVals() {
+    const CHEESE = [
+      { n: 1, cheese: 'Cheddar', color: '#FF9F1C' }, { n: 2, cheese: 'Brie', color: '#FFF1D0' },
+      { n: 3, cheese: 'Gouda', color: '#FF6B6B' }, { n: 4, cheese: 'Swiss', color: '#FFE14D' },
+      { n: 5, cheese: 'Feta', color: '#9BE7C4' }, { n: 6, cheese: 'Mozzarella', color: '#E4D7FF' },
+      { n: 7, cheese: 'Parmesan', color: '#D9B26F' }, { n: 8, cheese: 'Blue', color: '#74B9FF' }
+    ];
+    const TEXTS = ['ARP', 'DNS', 'DHCP', 'ICMP', 'NAT', 'BGP', 'SMTP', 'FTP'];
+    const k = Math.min(8, Math.max(2, this.props.choices ?? 4));
+    const cols = { 2: 2, 3: 3, 4: 2, 5: 3, 6: 3, 7: 4, 8: 4 }[k];
+    const answers = CHEESE.slice(0, k).map((c, i) => ({ ...c, text: TEXTS[i], delay: (i * 60) + 'ms' }));
+    const total = this.props.seconds ?? 20;
+    const rem = this.getRem();
+    const answered = this.state.answered;
+    const allIn = answered >= 31;
+    const waiting = rem <= 0 || allIn;
+    const mode = this.pauseMode();
+    const est = !!this.props.estimated;
+    const titles = { paused: 'Paused', editing: 'Editing this question', disconnected: 'Host disconnected' };
+    const subs = {
+      paused: 'The clock is stopped. Players keep their answers.',
+      editing: 'The host is changing this question. Hang tight, rats.',
+      disconnected: 'The game is on hold until the host is back. Nobody loses their place.'
+    };
+    const err = this.props.hostError ?? 'none';
+    return {
+      answers, cols,
+      iconSize: k <= 4 ? 104 : (k <= 6 ? 84 : 68),
+      answerFont: k <= 4 ? 'clamp(34px, 3vw, 60px)' : (k <= 6 ? 'clamp(28px, 2.4vw, 48px)' : 'clamp(24px, 2vw, 40px)'),
+      counting: !waiting, waiting,
+      waitReason: allIn ? 'Everyone answered' : 'Time is up',
+      timeLabel: (est ? '≈ ' : '') + rem,
+      estimated: est,
+      ringOffset: (603.19 * (1 - rem / total)).toFixed(1),
+      ringColor: rem <= 5 ? '#FF6B6B' : '#FFD23F',
+      hurryClass: rem <= 5 ? 'fr-hurry' : '',
+      answered, total: 31,
+      answeredPct: Math.round(answered / 31 * 100) + '%',
+      paused: mode !== 'none',
+      pauseTitle: titles[mode] || '',
+      pauseSub: subs[mode] || '',
+      isEditing: mode === 'editing',
+      showResume: mode === 'paused',
+      isDisconnected: mode === 'disconnected',
+      confirmEnd: this.state.confirmEnd,
+      showHostError: err !== 'none',
+      hostErrorText: err === 'changed' ? 'The room changed just before your command, check and try again.' : 'Too many requests, wait a moment.',
+      pause: () => this.setState({ pause: 'paused', confirmEnd: false }),
+      edit: () => this.setState({ pause: 'editing', confirmEnd: false }),
+      resume: () => this.setState({ pause: 'none' }),
+      saveEdit: () => this.setState({ pause: 'none', rem: total, answered: 0 }),
+      askEnd: () => this.setState({ confirmEnd: !this.state.confirmEnd }),
+      cancelEnd: () => this.setState({ confirmEnd: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

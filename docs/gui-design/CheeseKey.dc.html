@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fat-Rat · Cheese symbols</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1280px; height: 560px; box-sizing: border-box; padding: 48px; background: #FFF6E0; color: #24160A; font-family: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column; gap: 28px">
+  <div>
+    <h1 style="margin: 0; font-size: 44px; font-weight: 900">Eight cheeses, eight shapes</h1>
+    <p style="margin: 6px 0 0; font-size: 20px; font-weight: 700; color: #4A3520">Shape carries the meaning; colour and the number back it up. Readable in greyscale and for colour-blind players.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px">
+    <sc-for list="{{items}}" as="c" hint-placeholder-count="8">
+      <div style="display: flex; align-items: center; gap: 16px; background: {{c.color}}; border: 5px solid #24160A; border-radius: 24px; padding: 12px 16px">
+        <span style="display: flex; background: #FFFDF6; border: 4px solid #24160A; border-radius: 18px; padding: 4px">
+          <dc-import name="Cheese" n="{{c.n}}" size="{{84}}" hint-size="84px,84px"></dc-import>
+        </span>
+        <div>
+          <div style="font-size: 26px; font-weight: 900; line-height: 1">{{c.cheese}}</div>
+          <div style="font-size: 16px; font-weight: 800; margin-top: 4px">{{c.n}} · {{c.shape}}</div>
+        </div>
+      </div>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      items: [
+        { n: 1, cheese: 'Cheddar', color: '#FF9F1C', shape: 'square' },
+        { n: 2, cheese: 'Brie', color: '#FFF1D0', shape: 'circle' },
+        { n: 3, cheese: 'Gouda', color: '#FF6B6B', shape: 'wide wheel' },
+        { n: 4, cheese: 'Swiss', color: '#FFE14D', shape: 'triangle' },
+        { n: 5, cheese: 'Feta', color: '#9BE7C4', shape: 'diamond' },
+        { n: 6, cheese: 'Mozzarella', color: '#E4D7FF', shape: 'drop' },
+        { n: 7, cheese: 'Parmesan', color: '#D9B26F', shape: 'hexagon' },
+        { n: 8, cheese: 'Blue', color: '#74B9FF', shape: 'star' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

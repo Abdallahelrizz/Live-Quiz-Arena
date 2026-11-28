@@ -1,0 +1,3 @@
+Running 1 room(s) with 5 players each on 127.0.0.1
+  room 1: PIN 130231
+  room 1 (PIN 130231): finished; winner r1-p5 with 2750; 30 answers, 65 UDP snapshots

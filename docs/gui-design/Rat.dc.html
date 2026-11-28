@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mr Fat Rat</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: {{w}}; height: {{h}}; color: #24160A">
+  <svg viewBox="0 0 120 92" width="100%" height="100%" role="img" aria-label="{{label}}">
+    <path d="{{tail}}" fill="none" stroke="#24160A" stroke-width="7" stroke-linecap="round"></path>
+    <path d="{{tail}}" fill="none" stroke="#F4A6B8" stroke-width="3.5" stroke-linecap="round"></path>
+    <ellipse cx="{{f1x}}" cy="86" rx="7" ry="4" fill="#F4A6B8" stroke="#24160A" stroke-width="3"></ellipse>
+    <ellipse cx="{{f2x}}" cy="86" rx="7" ry="4" fill="#F4A6B8" stroke="#24160A" stroke-width="3"></ellipse>
+    <ellipse cx="{{cx}}" cy="{{cy}}" rx="{{rx}}" ry="{{ry}}" fill="#A79AA8" stroke="#24160A" stroke-width="3.5"></ellipse>
+    <ellipse cx="{{bx}}" cy="{{by}}" rx="{{brx}}" ry="{{bry}}" fill="#D9CFD9"></ellipse>
+    <circle cx="{{earX}}" cy="{{earY}}" r="8.5" fill="#F4A6B8" stroke="#24160A" stroke-width="3"></circle>
+    <circle cx="{{hx}}" cy="{{hy}}" r="{{hr}}" fill="#A79AA8" stroke="#24160A" stroke-width="3.5"></circle>
+    <ellipse cx="{{sx}}" cy="{{sy}}" rx="8" ry="6.5" fill="#BFB3C0" stroke="#24160A" stroke-width="3"></ellipse>
+    <circle cx="{{nx}}" cy="{{ny}}" r="3.6" fill="#E35D7A" stroke="#24160A" stroke-width="1.5"></circle>
+    <circle cx="{{ex}}" cy="{{ey}}" r="3.3" fill="#24160A"></circle>
+    <circle cx="{{gx}}" cy="{{gy}}" r="1.1" fill="#FFFFFF"></circle>
+    <circle cx="{{ckx}}" cy="{{cky}}" r="3" fill="#F4A6B8" opacity="0.8"></circle>
+    <path d="{{whisk}}" stroke="#24160A" stroke-width="1.6" stroke-linecap="round"></path>
+    <sc-if value="{{crown}}" hint-placeholder-val="{{false}}">
+      <path d="{{crownPath}}" fill="#FFD23F" stroke="#24160A" stroke-width="2.5" stroke-linejoin="round"></path>
+    </sc-if>
+  </svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"fat":{"editor":"range","default":0.4,"min":0,"max":1,"step":0.05},"size":{"editor":"int","default":240,"min":24,"max":600},"crown":{"editor":"boolean","default":false},"$preview":{"width":240,"height":184}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const f = Math.min(1, Math.max(0, Number(this.props.fat ?? 0.4)));
+    const size = Number(this.props.size ?? 240);
+    const r = (n) => Math.round(n * 10) / 10;
+    const rx = 26 + 18 * f, ry = 18 + 14 * f, cx = 56, cy = 84 - ry;
+    const hx = cx + rx * 0.78, hy = cy - ry * 0.45, hr = 15 + 2 * f;
+    const tx = cx - rx + 4, ty = cy + ry * 0.3;
+    return {
+      w: size + 'px', h: Math.round(size * 92 / 120) + 'px',
+      label: 'Mr Fat Rat',
+      cx, cy: r(cy), rx: r(rx), ry: r(ry),
+      bx: r(cx + rx * 0.15), by: r(cy + ry * 0.25), brx: r(rx * 0.6), bry: r(ry * 0.55),
+      f1x: r(cx - rx * 0.45), f2x: r(cx + rx * 0.35),
+      hx: r(hx), hy: r(hy), hr: r(hr),
+      earX: r(hx - 7), earY: r(hy - 13),
+      sx: r(hx + 13), sy: r(hy + 4), nx: r(hx + 20), ny: r(hy + 2),
+      ex: r(hx + 4), ey: r(hy - 3), gx: r(hx + 5.2), gy: r(hy - 4.3),
+      ckx: r(hx + 4), cky: r(hy + 7),
+      whisk: `M${r(hx + 16)} ${r(hy + 5)} L${r(hx + 24)} ${r(hy + 1)} M${r(hx + 16)} ${r(hy + 6)} L${r(hx + 24)} ${r(hy + 9)}`,
+      tail: `M${r(tx)} ${r(ty)} C${r(tx - 14)} ${r(ty)} ${r(tx - 16)} ${r(ty - 22)} ${r(tx - 6)} ${r(ty - 26)}`,
+      crown: !!this.props.crown,
+      crownPath: `M${r(hx - 11)} ${r(hy - hr + 1)} L${r(hx - 12)} ${r(hy - hr - 11)} L${r(hx - 5)} ${r(hy - hr - 5)} L${r(hx)} ${r(hy - hr - 14)} L${r(hx + 5)} ${r(hy - hr - 5)} L${r(hx + 12)} ${r(hy - hr - 11)} L${r(hx + 11)} ${r(hy - hr + 1)} Z`
+    };
+  }
+}
+</script>
+</body>
+</html>

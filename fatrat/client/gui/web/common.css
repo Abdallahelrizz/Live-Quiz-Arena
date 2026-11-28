@@ -1,0 +1,112 @@
+/* Fat-Rat: styles shared by the host page and the player page.
+
+   Colours, sizes, borders, shadows and animations are copied from the Claude
+   Design files in docs/gui-design/. Only system fonts are used and nothing is
+   loaded from the internet, so the interface works on a network without it. */
+
+:root {
+  --ink: #24160A;        /* outlines and text */
+  --cream: #FFF6E0;      /* page background */
+  --paper: #FFFDF6;      /* behind each cheese symbol */
+  --yellow: #FFD23F;     /* main buttons, highlights */
+  --orange: #E8890C;     /* the dot in FAT·RAT */
+  --brown: #4A3520;      /* secondary text */
+  --tan: #D9C9A8;        /* text on dark backgrounds */
+  --kicker: #8A5A10;
+  --green: #1F7A3A;      /* correct, connected */
+  --red: #FF6B6B;        /* hurry */
+  --danger: #C62828;     /* end room, remove, wrong */
+  --pink: #FFE3E3;       /* error bubbles */
+  --soft: #FFF1D0;
+  --muted: #EFE6D2;
+  --muted-line: #8C7B66;
+  --font: ui-rounded, 'SF Pro Rounded', 'Arial Rounded MT Bold', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { background: var(--cream); color: var(--ink); font-family: var(--font); overflow: hidden; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.5; }
+:focus-visible { outline: 5px solid #1D4ED8; outline-offset: 4px; }
+[hidden] { display: none !important; }
+
+/* ---- animations (from the designs) ---- */
+@keyframes fr-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-6px) rotate(2deg); } }
+@keyframes fr-tile { 0% { transform: scale(.92); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes fr-pop { 0% { transform: scale(.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes fr-dot { 0%, 80%, 100% { transform: translateY(0); opacity: .35; } 40% { transform: translateY(-10px); opacity: 1; } }
+@keyframes fr-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes fr-in { 0% { transform: translateX(30px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+@keyframes fr-nom { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.12, 0.92); } 60% { transform: scale(0.96, 1.06); } }
+@keyframes fr-wiggle { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.fr-bob { animation: fr-bob 2.4s ease-in-out infinite; }
+.fr-tile { animation: fr-tile .35s ease-out both; }
+.fr-pop { animation: fr-pop .3s ease-out both; }
+.fr-pop-slow { animation: fr-pop .4s ease-out both; }
+.fr-d { display: inline-block; animation: fr-dot 1.2s ease-in-out infinite; }
+.fr-d2 { animation-delay: .15s; }
+.fr-d3 { animation-delay: .3s; }
+.fr-hurry { animation: fr-pulse .5s ease-in-out infinite; }
+.fr-row { animation: fr-in .4s ease-out both; }
+.fr-nom { animation: fr-nom .7s ease-in-out 3; transform-origin: 50% 90%; }
+.fr-wig { animation: fr-wiggle 1.6s ease-in-out infinite; }
+.fr-btn { transition: transform .08s, box-shadow .08s; }
+.fr-btn:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--ink); }
+
+/* ---- brand ---- */
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { font-size: clamp(28px, 2.3vw, 44px); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+.logo span { color: var(--orange); }
+.icon-box { flex: 0 0 auto; display: flex; background: var(--paper); border: 4px solid var(--ink); border-radius: 22px; padding: 6px; }
+
+/* ---- buttons on cream backgrounds ---- */
+.btn-big { min-height: 64px; padding: 0 36px; border-radius: 18px; border: 4px solid var(--ink); background: var(--yellow);
+  color: var(--ink); font-size: 26px; font-weight: 900; box-shadow: 0 6px 0 var(--ink);
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.btn-plain { min-height: 56px; padding: 0 28px; border-radius: 16px; border: 4px solid var(--ink); background: #FFFFFF;
+  color: var(--ink); font-size: 22px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
+.btn-save { min-height: 56px; padding: 0 28px; border-radius: 16px; border: 4px solid var(--ink); background: var(--yellow);
+  color: var(--ink); font-size: 22px; font-weight: 900; box-shadow: 0 5px 0 var(--ink); }
+.btn-s { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 3px solid var(--ink); background: #FFFFFF;
+  color: var(--ink); font-size: 16px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+.btn-s.yellow { background: var(--yellow); font-weight: 900; }
+.btn-s.red { background: var(--danger); color: #FFFFFF; font-weight: 900; }
+
+/* ---- welcome screens (connect / join) ---- */
+.welcome { height: 100vh; display: flex; align-items: center; justify-content: center; padding: 32px; overflow: auto; }
+.form-card { width: min(680px, 100%); background: #FFFFFF; border: 6px solid var(--ink); border-radius: 36px;
+  box-shadow: 14px 14px 0 var(--ink); padding: clamp(24px, 3vw, 44px); display: flex; flex-direction: column; gap: 20px; }
+.form-card h1 { margin: 0; font-size: clamp(34px, 3vw, 52px); font-weight: 900; line-height: 1.05; }
+.form-card .lead { margin: 0; font-size: 20px; font-weight: 700; color: var(--brown); }
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field > span { font-size: 16px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; }
+.field input, .field textarea { width: 100%; min-height: 60px; border: 4px solid var(--ink); border-radius: 16px; padding: 10px 18px;
+  font-size: 24px; font-weight: 800; background: #FFFFFF; }
+.field textarea { min-height: 96px; resize: vertical; line-height: 1.2; }
+.field input.pin { font-size: 40px; letter-spacing: .25em; font-variant-numeric: tabular-nums; }
+.field-error { background: var(--pink); border: 3px solid var(--ink); border-radius: 12px; padding: 8px 12px;
+  font-size: 16px; font-weight: 700; line-height: 1.3; }
+.note { background: var(--soft); border: 4px solid var(--ink); border-radius: 18px; padding: 14px 18px; font-size: 18px; font-weight: 800;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+/* ---- full-screen overlay card (pause, disconnect, notices) ---- */
+.overlay { position: absolute; inset: 0; z-index: 20; background: rgba(36, 22, 10, 0.78); display: flex;
+  align-items: center; justify-content: center; padding: 32px; }
+.overlay-card { background: var(--cream); border: 6px solid var(--ink); border-radius: 36px; box-shadow: 14px 14px 0 var(--yellow);
+  padding: clamp(28px, 3vw, 56px) clamp(32px, 4vw, 72px); text-align: center; max-width: 960px;
+  display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.overlay-card .kicker { font-size: clamp(16px, 1.1vw, 22px); font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--kicker); }
+.overlay-card h2 { margin: 0; font-size: clamp(48px, 4.4vw, 88px); font-weight: 900; line-height: 1; }
+.overlay-card p { margin: 0; font-size: clamp(20px, 1.5vw, 30px); font-weight: 700; max-width: 760px; }
+.warn { background: var(--pink); border: 4px solid var(--ink); border-radius: 18px; padding: 14px 20px; font-size: 20px;
+  font-weight: 800; max-width: 760px; line-height: 1.3; }
+.btn-row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.reconnecting { font-size: 20px; font-weight: 800; color: var(--brown); }
+
+/* ---- connection banner and toast ---- */
+.banner { position: fixed; top: 0; left: 0; right: 0; z-index: 50; background: var(--danger); color: #FFFFFF;
+  font-size: 20px; font-weight: 900; text-align: center; padding: 10px 16px; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 50; background: var(--green); color: #FFFFFF;
+  border: 4px solid var(--ink); border-radius: 18px; padding: 12px 24px; font-size: 20px; font-weight: 900; box-shadow: 6px 6px 0 var(--ink); }

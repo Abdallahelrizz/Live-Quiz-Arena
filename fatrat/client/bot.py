@@ -170,6 +170,7 @@ def run_rooms(server: str, port: int, rooms: int, players: int, title: str, ques
 
 
 def main() -> None:
+    """Command line: fill one room with simulated players (--pin), or run whole rooms (--rooms)."""
     parser = argparse.ArgumentParser(description="Fat-Rat simulated players and hosts.")
     parser.add_argument("--server", required=True)
     parser.add_argument("--port", type=int, default=TCP_PORT)

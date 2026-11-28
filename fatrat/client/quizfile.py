@@ -42,12 +42,12 @@ def make_question(text: str, choice_texts: Sequence[str], correct: int, seconds:
     correct is the position of the right choice, starting at 0. When a
     question is edited, question_id and choice_ids keep its existing IDs,
     because the protocol finds a question by its ID, not by its position;
-    a choice without an existing ID gets a new one. The result is checked
+    a choice without an existing ID (missing or None) gets a new one. The result is checked
     with validate_question, the server's own rule, so a mistake is reported
     before anything is sent. Raises QuizFileError.
     """
-    choices = [{"choice_id": choice_ids[i] if i < len(choice_ids) else new_id(), "text": str(t)}
-               for i, t in enumerate(choice_texts)]
+    ids = list(choice_ids) + [None] * len(choice_texts)            # a new choice has no ID yet
+    choices = [{"choice_id": ids[i] or new_id(), "text": str(t)} for i, t in enumerate(choice_texts)]
     if type(correct) is not int or not 0 <= correct < len(choices):
         raise QuizFileError("the correct answer must be one of the choices")
     question = {"question_id": question_id or new_id(), "text": str(text), "choices": choices,

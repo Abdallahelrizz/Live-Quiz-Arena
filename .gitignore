@@ -4,3 +4,7 @@ __pycache__/
 
 # Local document render checks and temporary backups
 tmp/
+
+# Submission package (built outside the repository; never commit it)
+*.zip
+CSC430_Fat_Rat/

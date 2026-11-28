@@ -1,0 +1,5 @@
+Running 2 room(s) with 5 players each on 192.168.1.54
+  room 1: PIN 410398
+  room 2: PIN 944345
+  room 1 (PIN 410398): finished; winner r1-p2 with 1903; 30 answers, 85 UDP snapshots
+  room 2 (PIN 944345): finished; winner r2-p1 with 3675; 30 answers, 101 UDP snapshots

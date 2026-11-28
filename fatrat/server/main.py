@@ -222,6 +222,7 @@ class GameServer:
 
 
 def main() -> None:
+    """Command line: start the game server on the given address and ports and serve until Ctrl+C."""
     parser = argparse.ArgumentParser(description="Fat-Rat game server.")
     parser.add_argument("--ip", help="IPv4 address clients use to reach this machine (default: detected)")
     parser.add_argument("--tcp-port", type=int, default=TCP_PORT)

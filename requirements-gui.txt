@@ -1,0 +1,14 @@
+# Only the graphical interface needs these packages. The server, the terminal
+# clients and the tests use the standard library only.
+#
+#   python3 -m pip install --user -r requirements-gui.txt
+#
+pywebview>=6
+# Apple's Python 3.9 on macOS: pyobjc 12 has no ready-made packages for 3.9 and
+# fails to build, so stay on pyobjc 11 there. Other systems ignore these lines.
+pyobjc-core<12; sys_platform == "darwin" and python_version < "3.10"
+pyobjc-framework-Cocoa<12; sys_platform == "darwin" and python_version < "3.10"
+pyobjc-framework-WebKit<12; sys_platform == "darwin" and python_version < "3.10"
+pyobjc-framework-Quartz<12; sys_platform == "darwin" and python_version < "3.10"
+pyobjc-framework-Security<12; sys_platform == "darwin" and python_version < "3.10"
+pyobjc-framework-UniformTypeIdentifiers<12; sys_platform == "darwin" and python_version < "3.10"

@@ -1,0 +1,5 @@
+  4 bots are in room 318126. Ctrl+C to stop them.
+    Bot-1: 0 points
+    Bot-2: 851 points
+    Bot-3: 0 points
+    Bot-4: 786 points

@@ -1,6 +1,6 @@
 # Demo questions and answers
 
-Started 2026-11-16, updated 2026-11-17; grows as the project does. The live demo is 50% of the grade and each member is questioned alone. Practise saying each answer aloud, then open the file named and show it. Background for all of these: [01-how-fat-rat-works.md](01-how-fat-rat-works.md).
+Started 2026-11-16, updated 2026-11-28; grows as the project does. The live demo is 50% of the grade and each member is questioned alone. Practise saying each answer aloud, then open the file named and show it. Background for all of these: [01-how-fat-rat-works.md](01-how-fat-rat-works.md).
 
 ## Protocol
 
@@ -73,6 +73,9 @@ No. Each connection has its own reader thread that catches its own errors and cl
 **What stops one host from opening many rooms?**
 A saved host token. The registry allows one unfinished room per token and answers `HOST_HAS_ROOM` with the existing room's ID. `server/registry.py: create`.
 
+**And if the server disappears without closing the connection?**
+The server sends at least a PING after 5 quiet seconds, so the client's TCP read has a 20-second timeout (`core.py: STALL_SECONDS`). If it expires the connection is treated as lost and the client reconnects with its token. `tests/test_game.py: test_client_treats_a_silent_server_as_lost...`.
+
 **How do you notice a client that just disappears, without closing the connection?**
 TCP alone does not tell you while nothing is being sent. The server sends `PING` after 5 quiet seconds and closes the connection if no `PONG` comes within 15 s. `server/main.py: heartbeat_loop`.
 
@@ -93,6 +96,63 @@ After 3 s with no snapshot the client asks once over TCP (`GET_STATE`) and shows
 
 **How can you show UDP loss and reordering if the LAN does not lose anything?**
 Start the server with `--impair-udp`. It then drops every 4th datagram, duplicates every 5th and delays every 7th. The client's counters (`udp_dropped`) show what it rejected, and the game is unaffected. `tests/test_game.py: test_lost_duplicated_and_reordered_udp...`.
+
+## The graphical interface
+
+Background: [02-the-gui.md](02-the-gui.md).
+
+**The interface is HTML. Isn't that a web app?**
+No. The page runs inside our Python program's own window (pywebview) and does no networking. It calls Python, and Python uses the same `ClientSession` and raw sockets as the terminal clients. There is no HTTP server and no WebSocket: `app.py: build_page` gives the window one HTML string, and `tests/gui_check.py` checks the process listens on no TCP port.
+
+**How does a button reach the server?**
+`data-act` on the button → `act()` in `host.js` → `call('command', ...)` → pywebview runs `Bridge.command` on its own thread → `session.host_command` in `core.py` → a framed TCP request. The screen changes only when the next STATE arrives.
+
+**How does a STATE reach the screen, and on which thread?**
+The TCP reader thread gets it and calls `on_event`. The bridge only puts it in a queue; the "ui pusher" thread passes it to the page. The reader never waits for the screen, because it must keep answering PING. `bridge.py: _on_event`, `_push_loop`.
+
+**Could the player's window show the question text by mistake?**
+No. The server never puts the text in a player's STATE (`projection.py: state_for`), so the page does not have it.
+
+**A player calls themselves `<script>...`. What happens on the projector?**
+Nothing: every name and question is escaped before it becomes HTML (`common.js: esc`). Without that, a player could run code in the host's window, which can send host commands.
+
+**Where does the countdown on screen come from?**
+`core.py: countdown_ms`, read four times a second through `Bridge.clock`. It is an estimate between UDP snapshots; "≈" means no snapshot for 3 s. The server decides when time is up.
+
+**pywebview installs bottle, a web framework. So you do use HTTP?**
+No. pywebview only starts bottle when it is given a file path to show. We give it the page as one string (`app.py: build_page`), so it never starts, and `tests/gui_check.py` confirms the interface process listens on no port. All game traffic is our own TCP and UDP sockets.
+
+**What does the interface need that the rest does not?**
+One package, pywebview (`requirements-gui.txt`). The server, the terminal clients and the tests use the standard library only, and the terminal clients are the fallback.
+
+## Wireshark
+
+**Show me your protocol in Wireshark.**
+Open `docs/test-results/2026-11-28/wireshark/three-rooms.pcapng` with the filter `fatrat || fatrat_udp`. Frames 1–3 are the TCP handshake; frame 5 is a JOIN_ROOM; select it and point at the first 4 bytes in the bytes pane: that is the length of the JSON after it. Then `fatrat_udp`: LIVE_STATUS datagrams with `seq` going up. The README in that folder lists the frames for each point.
+
+**Wireshark normally doesn't know your protocol. How does it show JOIN_ROOM?**
+We wrote a small plugin, `wireshark/fatrat.lua`. It uses the same rule as our server: read a 4-byte length, then that many bytes are one message. So when Wireshark splits the stream the same way we do, that independently confirms our framing. The plugin is for reading captures only; the game does not use it.
+
+**Show a message split across packets, and two messages in one packet.**
+`framing.pcapng`: frames 5, 7, 9 are one JOIN_ROOM in three pieces (the first piece is only 2 bytes of the length); frame 13 holds two JOIN_ROOMs. The server answered every one.
+
+**Show UDP loss in a capture.**
+`impaired-udp.pcapng` with the server's `--impair-udp`. `impaired-udp.one-client-sequence.txt` lists what one client received: gaps, repeats (5, 10, 15) and late ones (14 after 15). The client dropped the repeats and the late ones; the quiz still finished over TCP.
+
+**Did Wireshark find anything?**
+Yes: 25 unneeded GET_STATE requests at question starts. The client measured UDP silence from the previous question. Fixed in `core.py: _on_state`; a later capture had 2, both explained by deliberate loss.
+
+**Show the game between two machines.**
+`two-devices.pcapng` (same folder), taken on the Mac's Wi-Fi during the run with the Windows laptop. Filter `ip.addr == 192.168.1.8`. Frames 254–267: the laptop's handshake, JOIN_ROOM, RESULT, STATE, REQUEST_UDP_BIND, UDP_HELLO, UDP_BOUND. Then LIVE_STATUS once a second; during the pause (frames 325–338) the time left stays at 15,744 ms. Screenshots: `docs/test-results/2026-11-28/two-devices/wireshark-screens/`.
+
+**Why are the bots not in the Wi-Fi capture?**
+They ran on the same Mac as the server. Traffic from a machine to its own address never reaches the Wi-Fi card; it goes over loopback. Only the Windows laptop's packets cross the air.
+
+**What are the red and black rows in the Wi-Fi capture?**
+In round 1 Wi-Fi lost some TCP segments: Wireshark shows 14 retransmissions and the laptop's duplicate ACKs. TCP resent them and our programs never knew. That is why answers and STATE go over TCP. The rows marked "TCP Keep-Alive" are not ours: we never set `SO_KEEPALIVE`, they do not appear on loopback, and they come from the macOS TCP stack. Our liveness check is PING/PONG.
+
+**How did you find the server's address?**
+The server prints it when it starts (`Server IPv4 address : 192.168.1.54`, from `fatrat/common.py: detect_lan_ip`). By hand: `ipconfig getifaddr en0` on macOS, `ipconfig` on Windows. The laptop was 192.168.1.8 on the same network.
 
 ## Testing
 

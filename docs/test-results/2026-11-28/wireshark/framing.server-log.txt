@@ -1,0 +1,11 @@
+Fat-Rat game server
+  Server IPv4 address : 127.0.0.1
+  TCP port 43000 on all interfaces, UDP port 43001 on 127.0.0.1
+  Wireshark filter    : tcp.port == 43000 || udp.port == 43001
+  Press Ctrl+C to stop.
+
+15:49:56 127.0.0.1:59038 connected
+15:49:56 127.0.0.1:59038 JOIN_ROOM -> INVALID_PIN ('000000')
+15:49:57 127.0.0.1:59038 JOIN_ROOM -> INVALID_PIN ('000000')
+15:49:57 127.0.0.1:59038 JOIN_ROOM -> INVALID_PIN ('111111')
+15:49:57 127.0.0.1:59038 disconnected

@@ -291,6 +291,7 @@ def run_command(session: ClientSession, line: str) -> bool:
 
 
 def main() -> None:
+    """Command line: connect, create or return to the room, then read and run typed commands until quit."""
     parser = argparse.ArgumentParser(description="Fat-Rat host (terminal).")
     parser.add_argument("--server", required=True, help="server IPv4 address shown by the server")
     parser.add_argument("--port", type=int, default=TCP_PORT)

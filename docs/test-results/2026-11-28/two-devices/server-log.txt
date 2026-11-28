@@ -1,0 +1,664 @@
+Fat-Rat game server
+  Server IPv4 address : 192.168.1.54   (detected)
+  TCP port 43000 on all interfaces, UDP port 43001 on 192.168.1.54
+  Wireshark filter    : tcp.port == 43000 || udp.port == 43001
+  Press Ctrl+C to stop.
+
+21:42:25 192.168.1.54:62850 connected
+21:42:25 192.168.1.54:62850 CREATE_ROOM -> 'Abdallah, the host' created room 676079
+21:42:25 192.168.1.54:62850 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:42:25 192.168.1.54 UDP_HELLO from port 50021 verified -> UDP_BOUND over TCP
+21:42:27 192.168.1.54:62851 connected
+21:42:27 192.168.1.54:62851 JOIN_ROOM -> room 676079: 'Bot-1' joined (1/50)
+21:42:27 192.168.1.54:62851 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:42:27 192.168.1.54:62852 connected
+21:42:27 192.168.1.54:62852 JOIN_ROOM -> room 676079: 'Bot-2' joined (2/50)
+21:42:27 192.168.1.54 UDP_HELLO from port 49601 verified -> UDP_BOUND over TCP
+21:42:27 192.168.1.54:62852 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:42:27 192.168.1.54:62853 connected
+21:42:27 192.168.1.54:62853 JOIN_ROOM -> room 676079: 'Bot-3' joined (3/50)
+21:42:27 192.168.1.54 UDP_HELLO from port 53112 verified -> UDP_BOUND over TCP
+21:42:27 192.168.1.54:62853 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:42:27 192.168.1.54:62854 connected
+21:42:27 192.168.1.54:62854 JOIN_ROOM -> room 676079: 'Bot-4' joined (4/50)
+21:42:27 192.168.1.54 UDP_HELLO from port 58179 verified -> UDP_BOUND over TCP
+21:42:27 192.168.1.54:62854 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:42:27 192.168.1.54 UDP_HELLO from port 54220 verified -> UDP_BOUND over TCP
+21:46:43 192.168.1.8:62237 connected
+21:46:43 192.168.1.8:62237 JOIN_ROOM -> INVALID_PIN ('000000')
+21:46:58 192.168.1.8:62237 JOIN_ROOM -> room 676079: 'Abdallah the second' joined (5/50)
+21:46:58 192.168.1.8:62237 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:46:58 192.168.1.8 UDP_HELLO from port 53455 verified -> UDP_BOUND over TCP
+21:47:09 192.168.1.54:62850 PUT_QUIZ -> room 676079 host 'Abdallah, the host': quiz loaded (3 questions)
+21:47:11 192.168.1.54:62850 START_QUIZ -> room 676079 host 'Abdallah, the host': question 1 OPEN for 5 players
+21:47:12 192.168.1.54:62873 connected
+21:47:12 192.168.1.54:62874 connected
+21:47:12 192.168.1.54:62873 CREATE_ROOM -> 'host-2' created room 701815
+21:47:12 192.168.1.54:62874 CREATE_ROOM -> 'host-1' created room 355588
+21:47:12 192.168.1.54:62873 PUT_QUIZ -> room 701815 host 'host-2': quiz loaded (6 questions)
+21:47:12 192.168.1.54:62874 PUT_QUIZ -> room 355588 host 'host-1': quiz loaded (6 questions)
+21:47:12 192.168.1.54:62874 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54 UDP_HELLO from port 62967 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54:62875 connected
+21:47:12 192.168.1.54:62876 connected
+21:47:12 192.168.1.54:62877 connected
+21:47:12 192.168.1.54:62875 JOIN_ROOM -> room 355588: 'r1-p2' joined (1/50)
+21:47:12 192.168.1.54:62878 connected
+21:47:12 192.168.1.54:62879 connected
+21:47:12 192.168.1.54:62876 JOIN_ROOM -> room 355588: 'r1-p1' joined (2/50)
+21:47:12 192.168.1.54:62877 JOIN_ROOM -> room 355588: 'r1-p3' joined (3/50)
+21:47:12 192.168.1.54:62875 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54:62878 JOIN_ROOM -> room 355588: 'r1-p4' joined (4/50)
+21:47:12 192.168.1.54:62879 JOIN_ROOM -> room 355588: 'r1-p5' joined (5/50)
+21:47:12 192.168.1.54 UDP_HELLO from port 50901 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54:62876 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54:62877 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54:62878 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54:62879 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54 UDP_HELLO from port 54401 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54 UDP_HELLO from port 60254 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54 UDP_HELLO from port 52313 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54 UDP_HELLO from port 53186 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54:62873 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54:62881 connected
+21:47:12 192.168.1.54 UDP_HELLO from port 55512 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54:62880 connected
+21:47:12 192.168.1.54:62882 connected
+21:47:12 192.168.1.54:62883 connected
+21:47:12 192.168.1.54:62884 connected
+21:47:12 192.168.1.54:62881 JOIN_ROOM -> room 701815: 'r2-p2' joined (1/50)
+21:47:12 192.168.1.54:62880 JOIN_ROOM -> room 701815: 'r2-p1' joined (2/50)
+21:47:12 192.168.1.54:62882 JOIN_ROOM -> room 701815: 'r2-p4' joined (3/50)
+21:47:12 192.168.1.54:62883 JOIN_ROOM -> room 701815: 'r2-p3' joined (4/50)
+21:47:12 192.168.1.54:62884 JOIN_ROOM -> room 701815: 'r2-p5' joined (5/50)
+21:47:12 192.168.1.54:62881 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54:62880 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54:62882 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54:62883 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54 UDP_HELLO from port 55470 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54:62873 START_QUIZ -> room 701815 host 'host-2': question 1 OPEN for 5 players
+21:47:12 192.168.1.54:62884 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:47:12 192.168.1.54 UDP_HELLO from port 53407 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54 UDP_HELLO from port 53595 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54 UDP_HELLO from port 52978 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54 UDP_HELLO from port 51987 verified -> UDP_BOUND over TCP
+21:47:12 192.168.1.54:62874 START_QUIZ -> room 355588 host 'host-1': question 1 OPEN for 5 players
+21:47:12 192.168.1.54:62881 SUBMIT_ANSWER -> room 701815 player 'r2-p2': accepted (19435 ms left)
+21:47:12 192.168.1.54:62880 SUBMIT_ANSWER -> room 701815 player 'r2-p1': accepted (19261 ms left)
+21:47:13 192.168.1.54:62882 SUBMIT_ANSWER -> room 701815 player 'r2-p4': accepted (18585 ms left)
+21:47:13 192.168.1.54:62852 SUBMIT_ANSWER -> room 676079 player 'Bot-2': accepted (5675 ms left)
+21:47:14 192.168.1.54:62879 SUBMIT_ANSWER -> room 355588 player 'r1-p5': accepted (18138 ms left)
+21:47:14 192.168.1.54:62876 SUBMIT_ANSWER -> room 355588 player 'r1-p1': accepted (18088 ms left)
+21:47:14 192.168.1.54:62883 SUBMIT_ANSWER -> room 701815 player 'r2-p3': accepted (17927 ms left)
+21:47:14 192.168.1.54:62851 SUBMIT_ANSWER -> room 676079 player 'Bot-1': accepted (5210 ms left)
+21:47:14 192.168.1.54:62854 SUBMIT_ANSWER -> room 676079 player 'Bot-4': accepted (5091 ms left)
+21:47:15 192.168.1.54:62875 SUBMIT_ANSWER -> room 355588 player 'r1-p2': accepted (17164 ms left)
+21:47:15 192.168.1.54:62853 SUBMIT_ANSWER -> room 676079 player 'Bot-3': accepted (4292 ms left)
+21:47:15 192.168.1.54:62878 SUBMIT_ANSWER -> room 355588 player 'r1-p4': accepted (17013 ms left)
+21:47:15 room 355588 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:15 192.168.1.54:62877 SUBMIT_ANSWER -> room 355588 player 'r1-p3': accepted (16816 ms left)
+21:47:15 room 701815 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:15 192.168.1.54:62884 SUBMIT_ANSWER -> room 701815 player 'r2-p5': accepted (16523 ms left)
+21:47:17 192.168.1.54:62874 NEXT_QUESTION -> room 355588 host 'host-1': question 2 OPEN
+21:47:17 192.168.1.54:62873 NEXT_QUESTION -> room 701815 host 'host-2': question 2 OPEN
+21:47:18 192.168.1.54:62884 SUBMIT_ANSWER -> room 701815 player 'r2-p5': accepted (19385 ms left)
+21:47:18 192.168.1.54:62876 SUBMIT_ANSWER -> room 355588 player 'r1-p1': accepted (19046 ms left)
+21:47:18 192.168.1.54:62878 SUBMIT_ANSWER -> room 355588 player 'r1-p4': accepted (18866 ms left)
+21:47:18 192.168.1.54:62880 SUBMIT_ANSWER -> room 701815 player 'r2-p1': accepted (18852 ms left)
+21:47:19 192.168.1.54:62883 SUBMIT_ANSWER -> room 701815 player 'r2-p3': accepted (18548 ms left)
+21:47:19 192.168.1.54:62881 SUBMIT_ANSWER -> room 701815 player 'r2-p2': accepted (18260 ms left)
+21:47:19 room 676079 question 1 closed (TIMEOUT), 4 answers -> RESULTS
+21:47:19 room 701815 question 2 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:19 192.168.1.54:62882 SUBMIT_ANSWER -> room 701815 player 'r2-p4': accepted (17738 ms left)
+21:47:20 192.168.1.54:62875 SUBMIT_ANSWER -> room 355588 player 'r1-p2': accepted (17359 ms left)
+21:47:20 192.168.1.54:62879 SUBMIT_ANSWER -> room 355588 player 'r1-p5': accepted (17243 ms left)
+21:47:20 room 355588 question 2 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:20 192.168.1.54:62877 SUBMIT_ANSWER -> room 355588 player 'r1-p3': accepted (16701 ms left)
+21:47:21 192.168.1.54:62873 NEXT_QUESTION -> room 701815 host 'host-2': question 3 OPEN
+21:47:22 192.168.1.54:62874 NEXT_QUESTION -> room 355588 host 'host-1': question 3 OPEN
+21:47:22 192.168.1.54:62884 SUBMIT_ANSWER -> room 701815 player 'r2-p5': accepted (14067 ms left)
+21:47:23 192.168.1.54:62875 SUBMIT_ANSWER -> room 355588 player 'r1-p2': accepted (14775 ms left)
+21:47:24 192.168.1.54:62881 SUBMIT_ANSWER -> room 701815 player 'r2-p2': accepted (12967 ms left)
+21:47:24 192.168.1.54:62879 SUBMIT_ANSWER -> room 355588 player 'r1-p5': accepted (13601 ms left)
+21:47:24 192.168.1.54:62880 SUBMIT_ANSWER -> room 701815 player 'r2-p1': accepted (12346 ms left)
+21:47:24 192.168.1.54:62876 SUBMIT_ANSWER -> room 355588 player 'r1-p1': accepted (12939 ms left)
+21:47:25 192.168.1.54:62882 SUBMIT_ANSWER -> room 701815 player 'r2-p4': accepted (11956 ms left)
+21:47:25 room 701815 question 3 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:25 192.168.1.54:62883 SUBMIT_ANSWER -> room 701815 player 'r2-p3': accepted (11167 ms left)
+21:47:26 192.168.1.54:62877 SUBMIT_ANSWER -> room 355588 player 'r1-p3': accepted (11632 ms left)
+21:47:26 room 355588 question 3 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:26 192.168.1.54:62878 SUBMIT_ANSWER -> room 355588 player 'r1-p4': accepted (11380 ms left)
+21:47:27 192.168.1.54:62873 NEXT_QUESTION -> room 701815 host 'host-2': question 4 OPEN
+21:47:28 192.168.1.54:62874 NEXT_QUESTION -> room 355588 host 'host-1': question 4 OPEN
+21:47:28 192.168.1.54:62882 SUBMIT_ANSWER -> room 701815 player 'r2-p4': accepted (9241 ms left)
+21:47:28 192.168.1.54:62881 SUBMIT_ANSWER -> room 701815 player 'r2-p2': accepted (9241 ms left)
+21:47:28 192.168.1.54:62884 SUBMIT_ANSWER -> room 701815 player 'r2-p5': accepted (8959 ms left)
+21:47:29 192.168.1.54:62878 SUBMIT_ANSWER -> room 355588 player 'r1-p4': accepted (9342 ms left)
+21:47:29 192.168.1.54:62877 SUBMIT_ANSWER -> room 355588 player 'r1-p3': accepted (9252 ms left)
+21:47:29 192.168.1.54:62883 SUBMIT_ANSWER -> room 701815 player 'r2-p3': accepted (8447 ms left)
+21:47:29 192.168.1.54:62879 SUBMIT_ANSWER -> room 355588 player 'r1-p5': accepted (8752 ms left)
+21:47:29 room 701815 question 4 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:29 192.168.1.54:62880 SUBMIT_ANSWER -> room 701815 player 'r2-p1': accepted (7989 ms left)
+21:47:31 192.168.1.54:62875 SUBMIT_ANSWER -> room 355588 player 'r1-p2': accepted (6765 ms left)
+21:47:31 192.168.1.54:62873 NEXT_QUESTION -> room 701815 host 'host-2': question 5 OPEN
+21:47:31 room 355588 question 4 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:31 192.168.1.54:62876 SUBMIT_ANSWER -> room 355588 player 'r1-p1': accepted (6514 ms left)
+21:47:32 192.168.1.54:62882 SUBMIT_ANSWER -> room 701815 player 'r2-p4': accepted (14709 ms left)
+21:47:34 192.168.1.54:62874 NEXT_QUESTION -> room 355588 host 'host-1': question 5 OPEN
+21:47:34 192.168.1.54:62850 NEXT_QUESTION -> room 676079 host 'Abdallah, the host': question 2 OPEN
+21:47:34 192.168.1.54:62881 SUBMIT_ANSWER -> room 701815 player 'r2-p2': accepted (12732 ms left)
+21:47:34 192.168.1.54:62884 SUBMIT_ANSWER -> room 701815 player 'r2-p5': accepted (12151 ms left)
+21:47:34 192.168.1.54:62851 SUBMIT_ANSWER -> room 676079 player 'Bot-1': accepted (7052 ms left)
+21:47:35 192.168.1.54:62880 SUBMIT_ANSWER -> room 701815 player 'r2-p1': accepted (11781 ms left)
+21:47:35 room 701815 question 5 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:35 192.168.1.54:62883 SUBMIT_ANSWER -> room 701815 player 'r2-p3': accepted (11441 ms left)
+21:47:35 192.168.1.54:62877 SUBMIT_ANSWER -> room 355588 player 'r1-p3': accepted (13486 ms left)
+21:47:35 192.168.1.54:62876 SUBMIT_ANSWER -> room 355588 player 'r1-p1': accepted (13067 ms left)
+21:47:36 192.168.1.54:62853 SUBMIT_ANSWER -> room 676079 player 'Bot-3': accepted (5743 ms left)
+21:47:37 192.168.1.54:62875 SUBMIT_ANSWER -> room 355588 player 'r1-p2': accepted (11972 ms left)
+21:47:37 192.168.1.54:62852 SUBMIT_ANSWER -> room 676079 player 'Bot-2': accepted (4782 ms left)
+21:47:37 192.168.1.54:62873 NEXT_QUESTION -> room 701815 host 'host-2': question 6 OPEN
+21:47:37 192.168.1.54:62878 SUBMIT_ANSWER -> room 355588 player 'r1-p4': accepted (11170 ms left)
+21:47:37 192.168.1.54:62854 SUBMIT_ANSWER -> room 676079 player 'Bot-4': accepted (4139 ms left)
+21:47:37 room 355588 question 5 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:37 192.168.1.54:62879 SUBMIT_ANSWER -> room 355588 player 'r1-p5': accepted (11070 ms left)
+21:47:38 192.168.1.54:62884 SUBMIT_ANSWER -> room 701815 player 'r2-p5': accepted (18888 ms left)
+21:47:38 192.168.1.54:62883 SUBMIT_ANSWER -> room 701815 player 'r2-p3': accepted (18631 ms left)
+21:47:39 192.168.1.54:62880 SUBMIT_ANSWER -> room 701815 player 'r2-p1': accepted (17858 ms left)
+21:47:39 192.168.1.54:62882 SUBMIT_ANSWER -> room 701815 player 'r2-p4': accepted (17628 ms left)
+21:47:39 192.168.1.54:62874 NEXT_QUESTION -> room 355588 host 'host-1': question 6 OPEN
+21:47:40 room 701815 question 6 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:40 192.168.1.54:62881 SUBMIT_ANSWER -> room 701815 player 'r2-p2': accepted (17106 ms left)
+21:47:40 192.168.1.54:62879 SUBMIT_ANSWER -> room 355588 player 'r1-p5': accepted (19219 ms left)
+21:47:40 192.168.1.54:62875 SUBMIT_ANSWER -> room 355588 player 'r1-p2': accepted (19017 ms left)
+21:47:42 room 676079 question 2 closed (TIMEOUT), 4 answers -> RESULTS
+21:47:42 192.168.1.54:62878 SUBMIT_ANSWER -> room 355588 player 'r1-p4': accepted (17742 ms left)
+21:47:42 room 701815 finished; its host may create a new room
+21:47:42 192.168.1.54:62876 SUBMIT_ANSWER -> room 355588 player 'r1-p1': accepted (17595 ms left)
+21:47:42 192.168.1.54:62873 NEXT_QUESTION -> room 701815 host 'host-2': FINISHED (COMPLETED)
+21:47:42 192.168.1.54:62873 disconnected
+21:47:42 192.168.1.54:62880 disconnected
+21:47:42 192.168.1.54:62881 disconnected
+21:47:42 192.168.1.54:62883 disconnected
+21:47:42 room 701815 host 'host-2' disconnected (identity kept)
+21:47:42 192.168.1.54:62884 disconnected
+21:47:42 192.168.1.54:62882 disconnected
+21:47:42 room 701815 player 'r2-p1' disconnected (identity kept)
+21:47:42 room 701815 player 'r2-p2' disconnected (identity kept)
+21:47:42 room 701815 player 'r2-p3' disconnected (identity kept)
+21:47:42 room 701815 player 'r2-p5' disconnected (identity kept)
+21:47:42 room 701815 player 'r2-p4' disconnected (identity kept)
+21:47:43 room 355588 question 6 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:43 192.168.1.54:62877 SUBMIT_ANSWER -> room 355588 player 'r1-p3': accepted (16192 ms left)
+21:47:45 192.168.1.54:62850 NEXT_QUESTION -> room 676079 host 'Abdallah, the host': question 3 OPEN
+21:47:45 room 355588 finished; its host may create a new room
+21:47:45 192.168.1.54:62874 NEXT_QUESTION -> room 355588 host 'host-1': FINISHED (COMPLETED)
+21:47:45 192.168.1.54:62874 disconnected
+21:47:45 192.168.1.54:62876 disconnected
+21:47:45 192.168.1.54:62875 disconnected
+21:47:45 192.168.1.54:62877 disconnected
+21:47:45 192.168.1.54:62878 disconnected
+21:47:45 192.168.1.54:62879 disconnected
+21:47:45 room 355588 host 'host-1' disconnected (identity kept)
+21:47:45 room 355588 player 'r1-p1' disconnected (identity kept)
+21:47:45 room 355588 player 'r1-p2' disconnected (identity kept)
+21:47:45 room 355588 player 'r1-p3' disconnected (identity kept)
+21:47:45 room 355588 player 'r1-p4' disconnected (identity kept)
+21:47:45 room 355588 player 'r1-p5' disconnected (identity kept)
+21:47:46 192.168.1.54:62851 SUBMIT_ANSWER -> room 676079 player 'Bot-1': accepted (9635 ms left)
+21:47:46 192.168.1.54:62852 SUBMIT_ANSWER -> room 676079 player 'Bot-2': accepted (8730 ms left)
+21:47:47 192.168.1.54:62853 SUBMIT_ANSWER -> room 676079 player 'Bot-3': accepted (7884 ms left)
+21:47:48 192.168.1.54:62854 SUBMIT_ANSWER -> room 676079 player 'Bot-4': accepted (7346 ms left)
+21:47:49 room 676079 question 3 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:47:49 192.168.1.8:62237 SUBMIT_ANSWER -> room 676079 player 'Abdallah the second': accepted (6055 ms left)
+21:48:00 room 676079 finished; its host may create a new room
+21:48:00 192.168.1.54:62850 NEXT_QUESTION -> room 676079 host 'Abdallah, the host': FINISHED (COMPLETED)
+21:48:00 192.168.1.54:62851 disconnected
+21:48:00 192.168.1.54:62854 disconnected
+21:48:00 192.168.1.54:62853 disconnected
+21:48:00 192.168.1.54:62852 disconnected
+21:48:00 room 676079 player 'Bot-1' disconnected (identity kept)
+21:48:00 room 676079 player 'Bot-4' disconnected (identity kept)
+21:48:00 room 676079 player 'Bot-3' disconnected (identity kept)
+21:48:00 room 676079 player 'Bot-2' disconnected (identity kept)
+21:48:05 192.168.1.54:62850 disconnected
+21:48:05 room 676079 host 'Abdallah, the host' disconnected (identity kept)
+21:48:05 192.168.1.54:62890 connected
+21:48:05 192.168.1.54:62890 CREATE_ROOM -> 'Abdallah, the host' created room 318126
+21:48:05 192.168.1.54:62890 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:48:05 192.168.1.54 UDP_HELLO from port 50021 verified -> UDP_BOUND over TCP
+21:48:46 192.168.1.8:62237 disconnected
+21:48:46 room 676079 player 'Abdallah the second' disconnected (identity kept)
+21:48:47 192.168.1.54:62898 connected
+21:48:47 192.168.1.54:62898 JOIN_ROOM -> room 318126: 'Bot-1' joined (1/50)
+21:48:47 192.168.1.54:62898 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:48:47 192.168.1.54:62899 connected
+21:48:47 192.168.1.54:62899 JOIN_ROOM -> room 318126: 'Bot-2' joined (2/50)
+21:48:47 192.168.1.54 UDP_HELLO from port 64069 verified -> UDP_BOUND over TCP
+21:48:47 192.168.1.54:62899 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:48:47 192.168.1.54:62900 connected
+21:48:47 192.168.1.54:62900 JOIN_ROOM -> room 318126: 'Bot-3' joined (3/50)
+21:48:47 192.168.1.54 UDP_HELLO from port 63428 verified -> UDP_BOUND over TCP
+21:48:47 192.168.1.54:62900 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:48:47 192.168.1.54:62901 connected
+21:48:47 192.168.1.54 UDP_HELLO from port 59505 verified -> UDP_BOUND over TCP
+21:48:47 192.168.1.54:62901 JOIN_ROOM -> room 318126: 'Bot-4' joined (4/50)
+21:48:47 192.168.1.54:62901 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:48:47 192.168.1.54 UDP_HELLO from port 62283 verified -> UDP_BOUND over TCP
+21:49:00 192.168.1.8:53817 connected
+21:49:00 192.168.1.8:53817 JOIN_ROOM -> room 318126: 'jhfhkg' joined (5/50)
+21:49:00 192.168.1.8:53817 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:00 192.168.1.8 UDP_HELLO from port 52590 verified -> UDP_BOUND over TCP
+21:49:07 192.168.1.54:62890 PUT_QUIZ -> room 318126 host 'Abdallah, the host': quiz loaded (3 questions)
+21:49:09 192.168.1.54:62890 START_QUIZ -> room 318126 host 'Abdallah, the host': question 1 OPEN for 5 players
+21:49:09 192.168.1.54:62912 connected
+21:49:09 192.168.1.54:62911 connected
+21:49:09 192.168.1.54:62912 CREATE_ROOM -> 'host-2' created room 240442
+21:49:09 192.168.1.54:62911 CREATE_ROOM -> 'host-1' created room 749241
+21:49:09 192.168.1.54:62912 PUT_QUIZ -> room 240442 host 'host-2': quiz loaded (6 questions)
+21:49:09 192.168.1.54:62911 PUT_QUIZ -> room 749241 host 'host-1': quiz loaded (6 questions)
+21:49:09 192.168.1.54:62912 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62913 connected
+21:49:09 192.168.1.54:62914 connected
+21:49:09 192.168.1.54:62915 connected
+21:49:09 192.168.1.54:62916 connected
+21:49:09 192.168.1.54:62917 connected
+21:49:09 192.168.1.54:62914 JOIN_ROOM -> room 240442: 'r2-p2' joined (1/50)
+21:49:09 192.168.1.54 UDP_HELLO from port 60733 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54:62913 JOIN_ROOM -> room 240442: 'r2-p1' joined (2/50)
+21:49:09 192.168.1.54:62915 JOIN_ROOM -> room 240442: 'r2-p3' joined (3/50)
+21:49:09 192.168.1.54:62916 JOIN_ROOM -> room 240442: 'r2-p4' joined (4/50)
+21:49:09 192.168.1.54:62917 JOIN_ROOM -> room 240442: 'r2-p5' joined (5/50)
+21:49:09 192.168.1.54:62914 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62913 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62915 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62916 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54 UDP_HELLO from port 60690 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54 UDP_HELLO from port 53788 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54 UDP_HELLO from port 63799 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54 UDP_HELLO from port 52471 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54:62912 START_QUIZ -> room 240442 host 'host-2': question 1 OPEN for 5 players
+21:49:09 192.168.1.54:62917 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54 UDP_HELLO from port 55879 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54:62911 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62918 connected
+21:49:09 192.168.1.54:62919 connected
+21:49:09 192.168.1.54 UDP_HELLO from port 59438 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54:62920 connected
+21:49:09 192.168.1.54:62921 connected
+21:49:09 192.168.1.54:62918 JOIN_ROOM -> room 749241: 'r1-p2' joined (1/50)
+21:49:09 192.168.1.54:62922 connected
+21:49:09 192.168.1.54:62919 JOIN_ROOM -> room 749241: 'r1-p1' joined (2/50)
+21:49:09 192.168.1.54:62920 JOIN_ROOM -> room 749241: 'r1-p4' joined (3/50)
+21:49:09 192.168.1.54:62921 JOIN_ROOM -> room 749241: 'r1-p3' joined (4/50)
+21:49:09 192.168.1.54:62918 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62922 JOIN_ROOM -> room 749241: 'r1-p5' joined (5/50)
+21:49:09 192.168.1.54 UDP_HELLO from port 61044 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54:62919 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62920 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62921 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54:62911 START_QUIZ -> room 749241 host 'host-1': question 1 OPEN for 5 players
+21:49:09 192.168.1.54:62922 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:49:09 192.168.1.54 UDP_HELLO from port 56165 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54 UDP_HELLO from port 64917 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54 UDP_HELLO from port 58537 verified -> UDP_BOUND over TCP
+21:49:09 192.168.1.54 UDP_HELLO from port 51086 verified -> UDP_BOUND over TCP
+21:49:10 192.168.1.54:62918 SUBMIT_ANSWER -> room 749241 player 'r1-p2': accepted (19646 ms left)
+21:49:10 192.168.1.54:62921 SUBMIT_ANSWER -> room 749241 player 'r1-p3': accepted (19422 ms left)
+21:49:10 192.168.1.54:62914 SUBMIT_ANSWER -> room 240442 player 'r2-p2': accepted (19353 ms left)
+21:49:10 192.168.1.54:62920 SUBMIT_ANSWER -> room 749241 player 'r1-p4': accepted (19062 ms left)
+21:49:11 192.168.1.54:62899 SUBMIT_ANSWER -> room 318126 player 'Bot-2': accepted (5623 ms left)
+21:49:11 192.168.1.54:62898 SUBMIT_ANSWER -> room 318126 player 'Bot-1': accepted (5569 ms left)
+21:49:11 192.168.1.54:62915 SUBMIT_ANSWER -> room 240442 player 'r2-p3': accepted (18178 ms left)
+21:49:12 192.168.1.54:62916 SUBMIT_ANSWER -> room 240442 player 'r2-p4': accepted (17324 ms left)
+21:49:12 192.168.1.54:62901 SUBMIT_ANSWER -> room 318126 player 'Bot-4': accepted (4577 ms left)
+21:49:12 192.168.1.54:62900 SUBMIT_ANSWER -> room 318126 player 'Bot-3': accepted (4418 ms left)
+21:49:12 192.168.1.54:62919 SUBMIT_ANSWER -> room 749241 player 'r1-p1': accepted (16796 ms left)
+21:49:13 room 318126 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:13 192.168.1.8:53817 SUBMIT_ANSWER -> room 318126 player 'jhfhkg': accepted (4016 ms left)
+21:49:13 192.168.1.54:62913 SUBMIT_ANSWER -> room 240442 player 'r2-p1': accepted (16177 ms left)
+21:49:13 room 240442 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:13 192.168.1.54:62917 SUBMIT_ANSWER -> room 240442 player 'r2-p5': accepted (16137 ms left)
+21:49:13 room 749241 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:13 192.168.1.54:62922 SUBMIT_ANSWER -> room 749241 player 'r1-p5': accepted (16002 ms left)
+21:49:15 192.168.1.54:62912 NEXT_QUESTION -> room 240442 host 'host-2': question 2 OPEN
+21:49:15 192.168.1.54:62911 NEXT_QUESTION -> room 749241 host 'host-1': question 2 OPEN
+21:49:16 192.168.1.54:62921 SUBMIT_ANSWER -> room 749241 player 'r1-p3': accepted (19707 ms left)
+21:49:16 192.168.1.54:62915 SUBMIT_ANSWER -> room 240442 player 'r2-p3': accepted (19349 ms left)
+21:49:16 192.168.1.54:62919 SUBMIT_ANSWER -> room 749241 player 'r1-p1': accepted (19314 ms left)
+21:49:16 192.168.1.54:62916 SUBMIT_ANSWER -> room 240442 player 'r2-p4': accepted (18599 ms left)
+21:49:17 192.168.1.54:62913 SUBMIT_ANSWER -> room 240442 player 'r2-p1': accepted (17889 ms left)
+21:49:17 192.168.1.54:62914 SUBMIT_ANSWER -> room 240442 player 'r2-p2': accepted (17664 ms left)
+21:49:18 192.168.1.54:62918 SUBMIT_ANSWER -> room 749241 player 'r1-p2': accepted (17347 ms left)
+21:49:18 192.168.1.54:62922 SUBMIT_ANSWER -> room 749241 player 'r1-p5': accepted (16772 ms left)
+21:49:19 room 240442 question 2 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:19 192.168.1.54:62917 SUBMIT_ANSWER -> room 240442 player 'r2-p5': accepted (15998 ms left)
+21:49:19 room 749241 question 2 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:19 192.168.1.54:62920 SUBMIT_ANSWER -> room 749241 player 'r1-p4': accepted (16128 ms left)
+21:49:21 192.168.1.54:62911 NEXT_QUESTION -> room 749241 host 'host-1': question 3 OPEN
+21:49:21 192.168.1.54:62912 NEXT_QUESTION -> room 240442 host 'host-2': question 3 OPEN
+21:49:22 192.168.1.54:62917 SUBMIT_ANSWER -> room 240442 player 'r2-p5': accepted (13854 ms left)
+21:49:22 192.168.1.54:62918 SUBMIT_ANSWER -> room 749241 player 'r1-p2': accepted (13745 ms left)
+21:49:23 192.168.1.54:62921 SUBMIT_ANSWER -> room 749241 player 'r1-p3': accepted (13512 ms left)
+21:49:23 192.168.1.54:62920 SUBMIT_ANSWER -> room 749241 player 'r1-p4': accepted (12765 ms left)
+21:49:23 192.168.1.54:62915 SUBMIT_ANSWER -> room 240442 player 'r2-p3': accepted (12741 ms left)
+21:49:24 192.168.1.54:62922 SUBMIT_ANSWER -> room 749241 player 'r1-p5': accepted (12612 ms left)
+21:49:24 192.168.1.54:62916 SUBMIT_ANSWER -> room 240442 player 'r2-p4': accepted (12273 ms left)
+21:49:24 room 749241 question 3 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:24 192.168.1.54:62919 SUBMIT_ANSWER -> room 749241 player 'r1-p1': accepted (12089 ms left)
+21:49:25 192.168.1.54:62914 SUBMIT_ANSWER -> room 240442 player 'r2-p2': accepted (11635 ms left)
+21:49:25 room 240442 question 3 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:25 192.168.1.54:62913 SUBMIT_ANSWER -> room 240442 player 'r2-p1': accepted (11132 ms left)
+21:49:26 192.168.1.8:53817 disconnected
+21:49:26 room 318126 player 'jhfhkg' disconnected (identity kept)
+21:49:26 192.168.1.54:62911 NEXT_QUESTION -> room 749241 host 'host-1': question 4 OPEN
+21:49:26 192.168.1.54:62922 SUBMIT_ANSWER -> room 749241 player 'r1-p5': accepted (9734 ms left)
+21:49:26 192.168.1.54:62918 SUBMIT_ANSWER -> room 749241 player 'r1-p2': accepted (9724 ms left)
+21:49:27 192.168.1.54:62912 NEXT_QUESTION -> room 240442 host 'host-2': question 4 OPEN
+21:49:28 192.168.1.54:62921 SUBMIT_ANSWER -> room 749241 player 'r1-p3': accepted (8241 ms left)
+21:49:28 192.168.1.54:62919 SUBMIT_ANSWER -> room 749241 player 'r1-p1': accepted (7588 ms left)
+21:49:29 192.168.1.54:62913 SUBMIT_ANSWER -> room 240442 player 'r2-p1': accepted (8303 ms left)
+21:49:29 192.168.1.54:62917 SUBMIT_ANSWER -> room 240442 player 'r2-p5': accepted (8264 ms left)
+21:49:29 room 749241 question 4 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:29 192.168.1.54:62920 SUBMIT_ANSWER -> room 749241 player 'r1-p4': accepted (6719 ms left)
+21:49:29 192.168.1.54:62915 SUBMIT_ANSWER -> room 240442 player 'r2-p3': accepted (7664 ms left)
+21:49:30 192.168.1.54:62916 SUBMIT_ANSWER -> room 240442 player 'r2-p4': accepted (7469 ms left)
+21:49:30 192.168.1.54:62890 NEXT_QUESTION -> room 318126 host 'Abdallah, the host': question 2 OPEN
+21:49:30 room 240442 question 4 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:30 192.168.1.54:62914 SUBMIT_ANSWER -> room 240442 player 'r2-p2': accepted (6943 ms left)
+21:49:31 192.168.1.54:62900 SUBMIT_ANSWER -> room 318126 player 'Bot-3': accepted (6722 ms left)
+21:49:31 192.168.1.54:62911 NEXT_QUESTION -> room 749241 host 'host-1': question 5 OPEN
+21:49:32 192.168.1.54:62918 SUBMIT_ANSWER -> room 749241 player 'r1-p2': accepted (14730 ms left)
+21:49:32 192.168.1.54:62912 NEXT_QUESTION -> room 240442 host 'host-2': question 5 OPEN
+21:49:32 192.168.1.54:62898 SUBMIT_ANSWER -> room 318126 player 'Bot-1': accepted (5659 ms left)
+21:49:32 192.168.1.54:62916 SUBMIT_ANSWER -> room 240442 player 'r2-p4': accepted (14694 ms left)
+21:49:33 192.168.1.54:62917 SUBMIT_ANSWER -> room 240442 player 'r2-p5': accepted (14571 ms left)
+21:49:33 192.168.1.54:62890 EDIT_BEGIN -> room 318126 host 'Abdallah, the host': editing the current question (paused)
+21:49:33 192.168.1.54:62922 SUBMIT_ANSWER -> room 749241 player 'r1-p5': accepted (13116 ms left)
+21:49:33 192.168.1.54:62899 SUBMIT_ANSWER -> room 318126 player 'Bot-2': QUESTION_PAUSED
+21:49:33 192.168.1.54:62914 SUBMIT_ANSWER -> room 240442 player 'r2-p2': accepted (13734 ms left)
+21:49:33 192.168.1.54:62901 SUBMIT_ANSWER -> room 318126 player 'Bot-4': QUESTION_PAUSED
+21:49:34 192.168.1.54:62920 SUBMIT_ANSWER -> room 749241 player 'r1-p4': accepted (12511 ms left)
+21:49:34 192.168.1.54:62919 SUBMIT_ANSWER -> room 749241 player 'r1-p1': accepted (11983 ms left)
+21:49:35 192.168.1.54:62915 SUBMIT_ANSWER -> room 240442 player 'r2-p3': accepted (12345 ms left)
+21:49:35 room 749241 question 5 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:35 192.168.1.54:62921 SUBMIT_ANSWER -> room 749241 player 'r1-p3': accepted (11459 ms left)
+21:49:36 room 240442 question 5 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:36 192.168.1.54:62913 SUBMIT_ANSWER -> room 240442 player 'r2-p1': accepted (11584 ms left)
+21:49:36 192.168.1.54:62890 EDIT_CANCEL -> room 318126 host 'Abdallah, the host': edit cancelled; question, answers and time unchanged, still paused
+21:49:37 192.168.1.54:62911 NEXT_QUESTION -> room 749241 host 'host-1': question 6 OPEN
+21:49:37 192.168.1.54:62890 RESUME_QUIZ -> room 318126 host 'Abdallah, the host': OPEN again with 4559 ms left
+21:49:38 192.168.1.54:62920 SUBMIT_ANSWER -> room 749241 player 'r1-p4': accepted (19456 ms left)
+21:49:38 192.168.1.54:62912 NEXT_QUESTION -> room 240442 host 'host-2': question 6 OPEN
+21:49:38 192.168.1.54:62918 SUBMIT_ANSWER -> room 749241 player 'r1-p2': accepted (18878 ms left)
+21:49:39 192.168.1.54:62921 SUBMIT_ANSWER -> room 749241 player 'r1-p3': accepted (18014 ms left)
+21:49:40 192.168.1.54:62913 SUBMIT_ANSWER -> room 240442 player 'r2-p1': accepted (17833 ms left)
+21:49:40 192.168.1.54:62915 SUBMIT_ANSWER -> room 240442 player 'r2-p3': accepted (17598 ms left)
+21:49:40 192.168.1.54:62922 SUBMIT_ANSWER -> room 749241 player 'r1-p5': accepted (16763 ms left)
+21:49:40 192.168.1.54:62914 SUBMIT_ANSWER -> room 240442 player 'r2-p2': accepted (17186 ms left)
+21:49:41 192.168.1.54:62916 SUBMIT_ANSWER -> room 240442 player 'r2-p4': accepted (17053 ms left)
+21:49:41 room 318126 finished; its host may create a new room
+21:49:41 192.168.1.54:62890 CLOSE_ROOM -> room 318126 host 'Abdallah, the host': FINISHED (HOST_CLOSED)
+21:49:41 192.168.1.54:62898 disconnected
+21:49:41 192.168.1.54:62899 disconnected
+21:49:41 192.168.1.54:62900 disconnected
+21:49:41 192.168.1.54:62901 disconnected
+21:49:41 room 318126 player 'Bot-1' disconnected (identity kept)
+21:49:41 room 318126 player 'Bot-2' disconnected (identity kept)
+21:49:41 room 318126 player 'Bot-3' disconnected (identity kept)
+21:49:41 room 318126 player 'Bot-4' disconnected (identity kept)
+21:49:41 room 749241 question 6 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:41 192.168.1.54:62919 SUBMIT_ANSWER -> room 749241 player 'r1-p1': accepted (16148 ms left)
+21:49:41 room 240442 question 6 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:49:41 192.168.1.54:62917 SUBMIT_ANSWER -> room 240442 player 'r2-p5': accepted (16713 ms left)
+21:49:43 room 749241 finished; its host may create a new room
+21:49:43 192.168.1.54:62911 NEXT_QUESTION -> room 749241 host 'host-1': FINISHED (COMPLETED)
+21:49:43 192.168.1.54:62911 disconnected
+21:49:43 192.168.1.54:62919 disconnected
+21:49:43 192.168.1.54:62918 disconnected
+21:49:43 192.168.1.54:62921 disconnected
+21:49:43 192.168.1.54:62920 disconnected
+21:49:43 192.168.1.54:62922 disconnected
+21:49:43 room 749241 host 'host-1' disconnected (identity kept)
+21:49:43 room 749241 player 'r1-p1' disconnected (identity kept)
+21:49:43 room 749241 player 'r1-p2' disconnected (identity kept)
+21:49:43 room 749241 player 'r1-p3' disconnected (identity kept)
+21:49:43 room 749241 player 'r1-p4' disconnected (identity kept)
+21:49:43 room 749241 player 'r1-p5' disconnected (identity kept)
+21:49:43 room 240442 finished; its host may create a new room
+21:49:43 192.168.1.54:62912 NEXT_QUESTION -> room 240442 host 'host-2': FINISHED (COMPLETED)
+21:49:43 192.168.1.54:62912 disconnected
+21:49:43 192.168.1.54:62913 disconnected
+21:49:43 192.168.1.54:62914 disconnected
+21:49:43 192.168.1.54:62915 disconnected
+21:49:43 192.168.1.54:62916 disconnected
+21:49:43 room 240442 player 'r2-p4' disconnected (identity kept)
+21:49:43 room 240442 host 'host-2' disconnected (identity kept)
+21:49:43 room 240442 player 'r2-p1' disconnected (identity kept)
+21:49:43 room 240442 player 'r2-p2' disconnected (identity kept)
+21:49:43 room 240442 player 'r2-p3' disconnected (identity kept)
+21:49:43 192.168.1.54:62917 disconnected
+21:49:43 room 240442 player 'r2-p5' disconnected (identity kept)
+21:54:38 192.168.1.54:62890 disconnected
+21:54:38 room 318126 host 'Abdallah, the host' disconnected (identity kept)
+21:54:42 192.168.1.54:62964 connected
+21:54:42 192.168.1.54:62964 CREATE_ROOM -> 'Abdallah' created room 099704
+21:54:42 192.168.1.54:62964 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:54:42 192.168.1.54 UDP_HELLO from port 64723 verified -> UDP_BOUND over TCP
+21:54:43 192.168.1.54:62964 PUT_QUIZ -> room 099704 host 'Abdallah': quiz loaded (3 questions)
+21:54:44 192.168.1.54:62965 connected
+21:54:44 192.168.1.54:62965 JOIN_ROOM -> room 099704: 'Bot-1' joined (1/50)
+21:54:44 192.168.1.54:62965 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:54:44 192.168.1.54:62966 connected
+21:54:44 192.168.1.54:62966 JOIN_ROOM -> room 099704: 'Bot-2' joined (2/50)
+21:54:44 192.168.1.54 UDP_HELLO from port 61832 verified -> UDP_BOUND over TCP
+21:54:44 192.168.1.54:62966 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:54:44 192.168.1.54:62967 connected
+21:54:44 192.168.1.54 UDP_HELLO from port 64651 verified -> UDP_BOUND over TCP
+21:54:44 192.168.1.54:62967 JOIN_ROOM -> room 099704: 'Bot-3' joined (3/50)
+21:54:44 192.168.1.54:62967 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:54:44 192.168.1.54 UDP_HELLO from port 60841 verified -> UDP_BOUND over TCP
+21:54:44 192.168.1.54:62968 connected
+21:54:44 192.168.1.54:62968 JOIN_ROOM -> room 099704: 'Bot-4' joined (4/50)
+21:54:44 192.168.1.54:62968 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:54:44 192.168.1.54 UDP_HELLO from port 53700 verified -> UDP_BOUND over TCP
+21:55:58 192.168.1.8:56638 connected
+21:55:58 192.168.1.8:56638 JOIN_ROOM -> room 099704: 'WindowsRat' joined (5/50)
+21:55:58 192.168.1.8:56638 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:55:58 192.168.1.8 UDP_HELLO from port 55436 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54:62973 connected
+21:56:01 192.168.1.54:62974 connected
+21:56:01 192.168.1.54:62973 CREATE_ROOM -> 'host-1' created room 410398
+21:56:01 192.168.1.54:62974 CREATE_ROOM -> 'host-2' created room 944345
+21:56:01 192.168.1.54:62973 PUT_QUIZ -> room 410398 host 'host-1': quiz loaded (6 questions)
+21:56:01 192.168.1.54:62974 PUT_QUIZ -> room 944345 host 'host-2': quiz loaded (6 questions)
+21:56:01 192.168.1.54:62973 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62975 connected
+21:56:01 192.168.1.54:62974 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62977 connected
+21:56:01 192.168.1.54:62976 connected
+21:56:01 192.168.1.54:62978 connected
+21:56:01 192.168.1.54:62979 connected
+21:56:01 192.168.1.54:62980 connected
+21:56:01 192.168.1.54:62981 connected
+21:56:01 192.168.1.54:62982 connected
+21:56:01 192.168.1.54:62977 JOIN_ROOM -> room 410398: 'r1-p4' joined (1/50)
+21:56:01 192.168.1.54:62983 connected
+21:56:01 192.168.1.54:62984 connected
+21:56:01 192.168.1.54:62975 JOIN_ROOM -> room 410398: 'r1-p2' joined (2/50)
+21:56:01 192.168.1.54 UDP_HELLO from port 52128 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54:62976 JOIN_ROOM -> room 410398: 'r1-p1' joined (3/50)
+21:56:01 192.168.1.54:62978 JOIN_ROOM -> room 410398: 'r1-p5' joined (4/50)
+21:56:01 192.168.1.54:62979 JOIN_ROOM -> room 410398: 'r1-p3' joined (5/50)
+21:56:01 192.168.1.54:62980 JOIN_ROOM -> room 944345: 'r2-p1' joined (1/50)
+21:56:01 192.168.1.54:62981 JOIN_ROOM -> room 944345: 'r2-p3' joined (2/50)
+21:56:01 192.168.1.54:62982 JOIN_ROOM -> room 944345: 'r2-p2' joined (3/50)
+21:56:01 192.168.1.54:62983 JOIN_ROOM -> room 944345: 'r2-p4' joined (4/50)
+21:56:01 192.168.1.54:62977 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62984 JOIN_ROOM -> room 944345: 'r2-p5' joined (5/50)
+21:56:01 192.168.1.54:62975 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54 UDP_HELLO from port 51839 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54:62976 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62978 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62973 START_QUIZ -> room 410398 host 'host-1': question 1 OPEN for 5 players
+21:56:01 192.168.1.54:62980 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62981 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62982 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62984 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54 UDP_HELLO from port 58937 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54:62983 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62979 REQUEST_UDP_BIND -> RESULT (binding + nonce)
+21:56:01 192.168.1.54:62974 START_QUIZ -> room 944345 host 'host-2': question 1 OPEN for 5 players
+21:56:01 192.168.1.54 UDP_HELLO from port 53885 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54 UDP_HELLO from port 61032 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54 UDP_HELLO from port 59109 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54 UDP_HELLO from port 61756 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54 UDP_HELLO from port 53020 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54 UDP_HELLO from port 51617 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54 UDP_HELLO from port 57547 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54 UDP_HELLO from port 57290 verified -> UDP_BOUND over TCP
+21:56:01 192.168.1.54 UDP_HELLO from port 51965 verified -> UDP_BOUND over TCP
+21:56:02 192.168.1.54:62983 SUBMIT_ANSWER -> room 944345 player 'r2-p4': accepted (19429 ms left)
+21:56:02 192.168.1.54:62976 SUBMIT_ANSWER -> room 410398 player 'r1-p1': accepted (18808 ms left)
+21:56:03 192.168.1.54:62982 SUBMIT_ANSWER -> room 944345 player 'r2-p2': accepted (18365 ms left)
+21:56:03 192.168.1.54:62975 SUBMIT_ANSWER -> room 410398 player 'r1-p2': accepted (18182 ms left)
+21:56:03 192.168.1.54:62964 START_QUIZ -> room 099704 host 'Abdallah': question 1 OPEN for 5 players
+21:56:04 192.168.1.54:62978 SUBMIT_ANSWER -> room 410398 player 'r1-p5': accepted (17315 ms left)
+21:56:04 192.168.1.54:62968 SUBMIT_ANSWER -> room 099704 player 'Bot-4': accepted (19116 ms left)
+21:56:04 192.168.1.54:62984 SUBMIT_ANSWER -> room 944345 player 'r2-p5': accepted (16963 ms left)
+21:56:04 192.168.1.54:62979 SUBMIT_ANSWER -> room 410398 player 'r1-p3': accepted (16857 ms left)
+21:56:04 room 410398 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:04 192.168.1.54:62977 SUBMIT_ANSWER -> room 410398 player 'r1-p4': accepted (16832 ms left)
+21:56:05 192.168.1.54:62980 SUBMIT_ANSWER -> room 944345 player 'r2-p1': accepted (16148 ms left)
+21:56:05 room 944345 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:05 192.168.1.54:62981 SUBMIT_ANSWER -> room 944345 player 'r2-p3': accepted (16124 ms left)
+21:56:05 192.168.1.54:62966 SUBMIT_ANSWER -> room 099704 player 'Bot-2': accepted (17902 ms left)
+21:56:05 192.168.1.54:62965 SUBMIT_ANSWER -> room 099704 player 'Bot-1': accepted (17654 ms left)
+21:56:06 192.168.1.54:62967 SUBMIT_ANSWER -> room 099704 player 'Bot-3': accepted (17321 ms left)
+21:56:06 192.168.1.54:62973 NEXT_QUESTION -> room 410398 host 'host-1': question 2 OPEN
+21:56:07 192.168.1.54:62977 SUBMIT_ANSWER -> room 410398 player 'r1-p4': accepted (19609 ms left)
+21:56:07 192.168.1.54:62974 NEXT_QUESTION -> room 944345 host 'host-2': question 2 OPEN
+21:56:07 192.168.1.54:62978 SUBMIT_ANSWER -> room 410398 player 'r1-p5': accepted (19217 ms left)
+21:56:07 192.168.1.54:62979 SUBMIT_ANSWER -> room 410398 player 'r1-p3': accepted (18813 ms left)
+21:56:08 192.168.1.54:62984 SUBMIT_ANSWER -> room 944345 player 'r2-p5': accepted (19370 ms left)
+21:56:08 192.168.1.54:62980 SUBMIT_ANSWER -> room 944345 player 'r2-p1': accepted (18641 ms left)
+21:56:08 192.168.1.54:62976 SUBMIT_ANSWER -> room 410398 player 'r1-p1': accepted (17842 ms left)
+21:56:09 192.168.1.54:62981 SUBMIT_ANSWER -> room 944345 player 'r2-p3': accepted (18271 ms left)
+21:56:10 room 410398 question 2 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:10 192.168.1.54:62975 SUBMIT_ANSWER -> room 410398 player 'r1-p2': accepted (16417 ms left)
+21:56:10 192.168.1.54:62983 SUBMIT_ANSWER -> room 944345 player 'r2-p4': accepted (17045 ms left)
+21:56:10 room 944345 question 2 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:10 192.168.1.54:62982 SUBMIT_ANSWER -> room 944345 player 'r2-p2': accepted (16500 ms left)
+21:56:12 192.168.1.54:62973 NEXT_QUESTION -> room 410398 host 'host-1': question 3 OPEN
+21:56:13 192.168.1.54:62974 NEXT_QUESTION -> room 944345 host 'host-2': question 3 OPEN
+21:56:13 192.168.1.54:62978 SUBMIT_ANSWER -> room 410398 player 'r1-p5': accepted (14055 ms left)
+21:56:13 192.168.1.54:62977 SUBMIT_ANSWER -> room 410398 player 'r1-p4': accepted (13915 ms left)
+21:56:13 192.168.1.54:62975 SUBMIT_ANSWER -> room 410398 player 'r1-p2': accepted (13403 ms left)
+21:56:14 192.168.1.54:62983 SUBMIT_ANSWER -> room 944345 player 'r2-p4': accepted (13945 ms left)
+21:56:14 192.168.1.54:62982 SUBMIT_ANSWER -> room 944345 player 'r2-p2': accepted (13825 ms left)
+21:56:14 192.168.1.54:62976 SUBMIT_ANSWER -> room 410398 player 'r1-p1': accepted (12761 ms left)
+21:56:14 192.168.1.54:62981 SUBMIT_ANSWER -> room 944345 player 'r2-p3': accepted (13250 ms left)
+21:56:14 room 099704 question 1 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:14 192.168.1.8:56638 SUBMIT_ANSWER -> room 099704 player 'WindowsRat': accepted (8611 ms left)
+21:56:15 room 410398 question 3 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:15 192.168.1.54:62979 SUBMIT_ANSWER -> room 410398 player 'r1-p3': accepted (11810 ms left)
+21:56:16 192.168.1.54:62984 SUBMIT_ANSWER -> room 944345 player 'r2-p5': accepted (11737 ms left)
+21:56:16 room 944345 question 3 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:16 192.168.1.54:62980 SUBMIT_ANSWER -> room 944345 player 'r2-p1': accepted (11387 ms left)
+21:56:17 192.168.1.54:62973 NEXT_QUESTION -> room 410398 host 'host-1': question 4 OPEN
+21:56:18 192.168.1.54:62974 NEXT_QUESTION -> room 944345 host 'host-2': question 4 OPEN
+21:56:18 192.168.1.54:62977 SUBMIT_ANSWER -> room 410398 player 'r1-p4': accepted (8702 ms left)
+21:56:19 192.168.1.54:62980 SUBMIT_ANSWER -> room 944345 player 'r2-p1': accepted (9487 ms left)
+21:56:19 192.168.1.54:62975 SUBMIT_ANSWER -> room 410398 player 'r1-p2': accepted (8354 ms left)
+21:56:19 192.168.1.54:62984 SUBMIT_ANSWER -> room 944345 player 'r2-p5': accepted (8917 ms left)
+21:56:19 192.168.1.54:62978 SUBMIT_ANSWER -> room 410398 player 'r1-p5': accepted (7772 ms left)
+21:56:19 192.168.1.54:62979 SUBMIT_ANSWER -> room 410398 player 'r1-p3': accepted (7700 ms left)
+21:56:20 room 410398 question 4 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:20 192.168.1.54:62976 SUBMIT_ANSWER -> room 410398 player 'r1-p1': accepted (7327 ms left)
+21:56:20 192.168.1.54:62983 SUBMIT_ANSWER -> room 944345 player 'r2-p4': accepted (8222 ms left)
+21:56:21 192.168.1.54:62982 SUBMIT_ANSWER -> room 944345 player 'r2-p2': accepted (7452 ms left)
+21:56:22 room 944345 question 4 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:22 192.168.1.54:62981 SUBMIT_ANSWER -> room 944345 player 'r2-p3': accepted (6600 ms left)
+21:56:22 192.168.1.54:62973 NEXT_QUESTION -> room 410398 host 'host-1': question 5 OPEN
+21:56:22 192.168.1.54:62964 NEXT_QUESTION -> room 099704 host 'Abdallah': question 2 OPEN
+21:56:22 192.168.1.54:62978 SUBMIT_ANSWER -> room 410398 player 'r1-p5': accepted (14493 ms left)
+21:56:23 192.168.1.54:62968 SUBMIT_ANSWER -> room 099704 player 'Bot-4': accepted (19563 ms left)
+21:56:23 192.168.1.54:62977 SUBMIT_ANSWER -> room 410398 player 'r1-p4': accepted (14110 ms left)
+21:56:23 192.168.1.54:62979 SUBMIT_ANSWER -> room 410398 player 'r1-p3': accepted (13564 ms left)
+21:56:23 192.168.1.54:62976 SUBMIT_ANSWER -> room 410398 player 'r1-p1': accepted (13475 ms left)
+21:56:23 192.168.1.54:62967 SUBMIT_ANSWER -> room 099704 player 'Bot-3': accepted (18832 ms left)
+21:56:24 192.168.1.54:62974 NEXT_QUESTION -> room 944345 host 'host-2': question 5 OPEN
+21:56:24 192.168.1.54:62966 SUBMIT_ANSWER -> room 099704 player 'Bot-2': accepted (18561 ms left)
+21:56:24 192.168.1.54:62983 SUBMIT_ANSWER -> room 944345 player 'r2-p4': accepted (14620 ms left)
+21:56:24 192.168.1.54:62984 SUBMIT_ANSWER -> room 944345 player 'r2-p5': accepted (14552 ms left)
+21:56:24 room 410398 question 5 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:24 192.168.1.54:62975 SUBMIT_ANSWER -> room 410398 player 'r1-p2': accepted (12643 ms left)
+21:56:24 192.168.1.54:62980 SUBMIT_ANSWER -> room 944345 player 'r2-p1': accepted (14337 ms left)
+21:56:25 192.168.1.54:62965 SUBMIT_ANSWER -> room 099704 player 'Bot-1': accepted (16984 ms left)
+21:56:26 192.168.1.54:62982 SUBMIT_ANSWER -> room 944345 player 'r2-p2': accepted (12554 ms left)
+21:56:26 192.168.1.54:62973 NEXT_QUESTION -> room 410398 host 'host-1': question 6 OPEN
+21:56:27 192.168.1.54:62975 SUBMIT_ANSWER -> room 410398 player 'r1-p2': accepted (19729 ms left)
+21:56:27 192.168.1.54:62964 PAUSE_QUIZ -> room 099704 host 'Abdallah': PAUSED with 15744 ms left
+21:56:28 room 944345 question 5 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:28 192.168.1.54:62981 SUBMIT_ANSWER -> room 944345 player 'r2-p3': accepted (11018 ms left)
+21:56:28 192.168.1.54:62979 SUBMIT_ANSWER -> room 410398 player 'r1-p3': accepted (18223 ms left)
+21:56:28 192.168.1.54:62977 SUBMIT_ANSWER -> room 410398 player 'r1-p4': accepted (18012 ms left)
+21:56:29 192.168.1.54:62978 SUBMIT_ANSWER -> room 410398 player 'r1-p5': accepted (17604 ms left)
+21:56:29 room 410398 question 6 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:29 192.168.1.54:62976 SUBMIT_ANSWER -> room 410398 player 'r1-p1': accepted (17192 ms left)
+21:56:30 192.168.1.54:62974 NEXT_QUESTION -> room 944345 host 'host-2': question 6 OPEN
+21:56:31 room 410398 finished; its host may create a new room
+21:56:31 192.168.1.54:62973 NEXT_QUESTION -> room 410398 host 'host-1': FINISHED (COMPLETED)
+21:56:31 192.168.1.54:62973 disconnected
+21:56:31 room 410398 host 'host-1' disconnected (identity kept)
+21:56:31 192.168.1.54:62976 disconnected
+21:56:31 192.168.1.54:62975 disconnected
+21:56:31 192.168.1.54:62977 disconnected
+21:56:31 room 410398 player 'r1-p4' disconnected (identity kept)
+21:56:31 192.168.1.54:62979 disconnected
+21:56:31 room 410398 player 'r1-p3' disconnected (identity kept)
+21:56:31 room 410398 player 'r1-p2' disconnected (identity kept)
+21:56:31 192.168.1.54:62978 disconnected
+21:56:31 room 410398 player 'r1-p5' disconnected (identity kept)
+21:56:31 room 410398 player 'r1-p1' disconnected (identity kept)
+21:56:31 192.168.1.54:62983 SUBMIT_ANSWER -> room 944345 player 'r2-p4': accepted (18190 ms left)
+21:56:31 192.168.1.54:62982 SUBMIT_ANSWER -> room 944345 player 'r2-p2': accepted (18112 ms left)
+21:56:32 192.168.1.54:62981 SUBMIT_ANSWER -> room 944345 player 'r2-p3': accepted (17605 ms left)
+21:56:32 192.168.1.54:62964 RESUME_QUIZ -> room 099704 host 'Abdallah': OPEN again with 15744 ms left
+21:56:33 192.168.1.54:62984 SUBMIT_ANSWER -> room 944345 player 'r2-p5': accepted (16908 ms left)
+21:56:33 room 944345 question 6 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:33 192.168.1.54:62980 SUBMIT_ANSWER -> room 944345 player 'r2-p1': accepted (16662 ms left)
+21:56:35 room 944345 finished; its host may create a new room
+21:56:35 192.168.1.54:62974 NEXT_QUESTION -> room 944345 host 'host-2': FINISHED (COMPLETED)
+21:56:35 192.168.1.54:62974 disconnected
+21:56:35 192.168.1.54:62980 disconnected
+21:56:35 192.168.1.54:62982 disconnected
+21:56:35 room 944345 host 'host-2' disconnected (identity kept)
+21:56:35 192.168.1.54:62983 disconnected
+21:56:35 192.168.1.54:62981 disconnected
+21:56:35 192.168.1.54:62984 disconnected
+21:56:35 room 944345 player 'r2-p1' disconnected (identity kept)
+21:56:35 room 944345 player 'r2-p2' disconnected (identity kept)
+21:56:35 room 944345 player 'r2-p4' disconnected (identity kept)
+21:56:35 room 944345 player 'r2-p3' disconnected (identity kept)
+21:56:35 room 944345 player 'r2-p5' disconnected (identity kept)
+21:56:45 room 099704 question 2 closed (ALL_ANSWERED), 5 answers -> RESULTS
+21:56:45 192.168.1.8:56638 SUBMIT_ANSWER -> room 099704 player 'WindowsRat': accepted (3322 ms left)
+21:56:53 192.168.1.54:62964 NEXT_QUESTION -> room 099704 host 'Abdallah': question 3 OPEN
+21:56:56 192.168.1.54:62968 SUBMIT_ANSWER -> room 099704 player 'Bot-4': accepted (16613 ms left)
+21:56:57 192.168.1.54:62967 SUBMIT_ANSWER -> room 099704 player 'Bot-3': accepted (15839 ms left)
+21:56:57 192.168.1.54:62965 SUBMIT_ANSWER -> room 099704 player 'Bot-1': accepted (15794 ms left)
+21:56:58 192.168.1.54:62966 SUBMIT_ANSWER -> room 099704 player 'Bot-2': accepted (15003 ms left)
+21:57:13 room 099704 question 3 closed (TIMEOUT), 4 answers -> RESULTS
+21:57:21 room 099704 finished; its host may create a new room
+21:57:21 192.168.1.54:62964 NEXT_QUESTION -> room 099704 host 'Abdallah': FINISHED (COMPLETED)
+21:57:32 192.168.1.54:62965 disconnected
+21:57:32 192.168.1.54:62966 disconnected
+21:57:32 192.168.1.54:62967 disconnected
+21:57:32 192.168.1.54:62968 disconnected
+21:57:32 room 099704 player 'Bot-1' disconnected (identity kept)
+21:57:32 room 099704 player 'Bot-2' disconnected (identity kept)
+21:57:32 room 099704 player 'Bot-3' disconnected (identity kept)
+21:57:32 room 099704 player 'Bot-4' disconnected (identity kept)
+21:57:32 192.168.1.54:62964 disconnected
+21:57:32 room 099704 host 'Abdallah' disconnected (identity kept)

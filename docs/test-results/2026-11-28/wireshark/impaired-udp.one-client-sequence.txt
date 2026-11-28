@@ -1,0 +1,21 @@
+frame   142  seq   1  
+frame   165  seq   2  
+frame   175  seq   3  
+frame   249  seq   5  not received (yet): 4
+frame   250  seq   5  duplicate: dropped by the client
+frame   255  seq   6  
+frame   281  seq   7  
+frame   340  seq   9  not received (yet): 8
+frame   357  seq  10  
+frame   358  seq  10  duplicate: dropped by the client
+frame   365  seq  11  
+frame   451  seq  13  not received (yet): 12
+frame   461  seq  15  not received (yet): 14
+frame   462  seq  15  duplicate: dropped by the client
+frame   463  seq  14  older than 15: out of order, dropped
+frame   535  seq  17  not received (yet): 16
+frame   547  seq  18  
+frame   561  seq  19  
+frame   635  seq  22  not received (yet): 20, 21
+frame   636  seq  21  older than 22: out of order, dropped
+frame   657  seq  23  

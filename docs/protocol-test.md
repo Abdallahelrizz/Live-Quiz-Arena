@@ -12,7 +12,7 @@ Updated: 2026-11-05 by Codex; original protocol implementation and checks by Cla
 | Protocol check, 1 player | this Mac, loopback and its own LAN address | 36/36 passed |
 | Protocol check, 5 players at once | this Mac, its own LAN address | 151/151 passed |
 | Rooms check (largest quiz, 50-player maximum, 3 rooms at once) | this Mac, its own LAN address | 40/40 passed |
-| **Client on a second device** | not run yet | required by the project; see below |
+| **Client on a second device** | not run with this protocol check | the game itself ran with a client on a second device on 2026-11-28: `docs/test-results/2026-11-28/two-devices/` |
 | **Wireshark captures** | not run yet; deferred to Section 4 (Abdallah, 2026-11-05) | Wireshark is not installed; `brew install --cask wireshark-app` |
 
 Server and client both ran on the same Mac. The requirement of at least one client on a different device has not been demonstrated yet.

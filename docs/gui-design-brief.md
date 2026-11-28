@@ -11,6 +11,7 @@ Written 2026-11-17 by Claude Code for Abdallah. It explains how to design the gr
 5. **Hand it to Claude Code:** paste the design's claude.ai link in this project. Claude Code can read it, take the HTML/CSS, and connect every button and every number to `fatrat/client/core.py`. The build is a separate step and touches only a new `fatrat/client/gui/` folder.
 
 Rules that keep the build easy:
+
 - **It must work with no internet.** The demo runs on a local network that may have none. No web fonts, icon libraries or scripts loaded from the internet: use system fonts, inline SVG for icons and the rat, and plain CSS animations.
 - **Design with fake data, no networking.** The page only shows things and has buttons. Python fills in the data.
 - **One page per app** (host, player) with every screen as a state of that page is the easiest to connect.
@@ -20,10 +21,12 @@ Rules that keep the build easy:
 > Design the graphical interface for **Fat-Rat**, a multiplayer quiz game like Kahoot made for a university Computer Networks course. It must look extraordinary: playful, bold, cheese-and-rat themed, and very readable on a classroom projector. Make it a clickable HTML/CSS/JS prototype with fake data and no networking. It must work offline: no web fonts, CDNs or external scripts. Use system fonts, inline SVG and CSS animations only.
 >
 > **Two apps.**
+>
 > 1. **Host app**, which is also the shared screen projected for the room (design at 1920×1080, still usable at 1280×720). The host does not play.
 > 2. **Player app**, one per player laptop (design at 1280×800, usable down to 1024×700).
 >
 > **Game rules the design must respect.**
+>
 > - A host creates a room and gets a 6-digit PIN. 5 to 50 players join with the PIN and a name (1 to 32 characters). The host can start only when at least 5 players are connected.
 > - A quiz has 1 to 30 questions. Each question has 2 to 8 choices, exactly one correct, and a time limit of 1 to 300 seconds.
 > - Each choice position has a cheese symbol: 1 Cheddar, 2 Brie, 3 Gouda, 4 Swiss, 5 Feta, 6 Mozzarella, 7 Parmesan, 8 Blue. The eight must be easy to tell apart by **shape and colour**, also for colour-blind players, and each also shows its number 1–8.
@@ -37,6 +40,7 @@ Rules that keep the build easy:
 > - **Mr Fat Rat** is the mascot. Each player's rat gets fatter as their total score grows (fed cheese after each question). It is decoration only and never changes a score.
 >
 > **Host screens.**
+>
 > 1. Connect: server address, host name, Create room.
 > 2. Quiz library: list of saved quizzes; create new, open, duplicate, delete. The host never has to write a file by hand.
 > 3. Quiz editor: title; list of questions that can be added, deleted and reordered by dragging; per question: text, 2–8 choices, mark the correct one, time limit. Show validation errors in place (for example "needs at least 2 choices").
@@ -51,6 +55,7 @@ Rules that keep the build easy:
 > 12. Upcoming questions can still be edited during the game; played ones show a lock.
 >
 > **Player screens.**
+>
 > 1. Join: server address, 6-digit PIN, name.
 > 2. Waiting in the lobby: "You're in!", own name, own small rat.
 > 3. Answer pad: 2 to 8 big cheese buttons (layouts for 2, 3, 4, 6 and 8), countdown, "Question 3 of 10". No text from the question.
@@ -67,18 +72,18 @@ Rules that keep the build easy:
 
 Everything the GUI shows comes from the STATE message the server sends and from the countdown in `core.py`. Field names are from `fatrat/server/projection.py`.
 
-| Screen | Data | Comes from |
-|---|---|---|
-| Lobby | PIN, players, connected or not | `identity["pin"]`; host STATE `participants` |
-| Question (host) | number, text, choices with texts and symbols, time, answered count | STATE `question_index`, `question_count`, `current_question`; `countdown_ms()`; LIVE `answered_count`, `eligible_count` |
-| Answer pad (player) | choices as symbols only, time, whether already answered | STATE `current_question.choices[].symbol_index`; `self.submitted_choice_id`; `countdown_ms()` |
-| Approximate time | stale flag | `countdown_is_stale()` |
-| Paused | reason | STATE `phase == "PAUSED"`, `pause_reason`: MANUAL, EDITING, HOST_DISCONNECTED |
-| Results | correct choice, why it closed, own points and total, leaderboard | STATE `last_result` (`correct_choice_id`, `reason`, `own_result`), `leaderboard` |
-| Final | ranking, how it ended | STATE `phase == "FINISHED"`, `finish_reason`: COMPLETED or HOST_CLOSED |
-| Rat size | total score | `self.total_score` (player), `leaderboard` scores (host) |
-| Connection | connecting, lost, reconnecting, resumed | `on_event("connection", ...)` |
-| Notices | removed, replaced elsewhere, cannot rejoin | `on_event("notice", ...)` |
-| Errors | code and message | `RequestFailed.code`; wording in `terminal_common.py: FRIENDLY` |
+| Screen              | Data                                                               | Comes from                                                                                                                          |
+| ------------------- | ------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
+| Lobby               | PIN, players, connected or not                                     | `identity["pin"]`; host STATE `participants`                                                                                    |
+| Question (host)     | number, text, choices with texts and symbols, time, answered count | STATE `question_index`, `question_count`, `current_question`; `countdown_ms()`; LIVE `answered_count`, `eligible_count` |
+| Answer pad (player) | choices as symbols only, time, whether already answered            | STATE `current_question.choices[].symbol_index`; `self.submitted_choice_id`; `countdown_ms()`                                 |
+| Approximate time    | stale flag                                                         | `countdown_is_stale()`                                                                                                            |
+| Paused              | reason                                                             | STATE `phase == "PAUSED"`, `pause_reason`: MANUAL, EDITING, HOST_DISCONNECTED                                                   |
+| Results             | correct choice, why it closed, own points and total, leaderboard   | STATE `last_result` (`correct_choice_id`, `reason`, `own_result`), `leaderboard`                                          |
+| Final               | ranking, how it ended                                              | STATE `phase == "FINISHED"`, `finish_reason`: COMPLETED or HOST_CLOSED                                                          |
+| Rat size            | total score                                                        | `self.total_score` (player), `leaderboard` scores (host)                                                                        |
+| Connection          | connecting, lost, reconnecting, resumed                            | `on_event("connection", ...)`                                                                                                     |
+| Notices             | removed, replaced elsewhere, cannot rejoin                         | `on_event("notice", ...)`                                                                                                         |
+| Errors              | code and message                                                   | `RequestFailed.code`; wording in `terminal_common.py: FRIENDLY`                                                                 |
 
 Not available, by design of the submitted protocol: who chose what, and how many chose each answer. The results screen shows the correct answer and the scores, not a vote chart. Adding it would change report section 2.
